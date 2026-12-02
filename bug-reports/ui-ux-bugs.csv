@@ -1,0 +1,242 @@
+Bug ID,Feature,Test Case ID,Requirement ID,Description,Precondition,Test Steps,Test Data,Environment,Priority,Severity,Created by,Assigned to,Expected Result,Actual Result,Status,Attachment
+BUG-001,Login,TC_UIUX_001,RQ1,"On the Login screen, the small envelope (e-mail) icon inside the email field is shown in a bold/heavy style, while the design requires a normal (regular) weight. This makes the icon look thicker than the rest of the interface.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.","""<test-account-email>
+pass : *****","Device: Samsung M12 (6.5"")
+ OS: Android 11
+ Network: Wi-Fi 
+ Emulator blue stacks
+ DESKTOP-07RJS3F 
+ Windows 11 Pro
+ Ram:16.0 GB """"""",Low,Low,Zeyad Hatem,Development Team,"The icon is displayed in normal weight, matching the XD design.",The icon is displayed in bold weight.,Open,—
+BUG-002,Login,TC_UIUX_002,RQ1,"On the Login screen, the padlock icon inside the password field is shown in a bold/heavy style instead of the normal weight defined in the design, so it looks thicker than intended.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,"The icon is displayed in normal weight, matching the XD design.",The icon is displayed in bold weight.,Open,https://drive.google.com/file/d/1AXOK5Q6vqfRAYHOdV88XWgVhpZVt_0xJ/view?usp=sharing
+BUG-003,Login,TC_UIUX_003,RQ1,"On the Login screen, the 'show/hide password' eye icon looks greyed-out (disabled) when the screen first opens, so the user cannot tell that it is tappable to reveal the password.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,The eye icon is visible and enabled by default.,The eye icon appears disabled until the user interacts with it.,Open,https://drive.google.com/file/d/18bTW3OQu1CAYt2pJfQmN_2-FFg6PDYyu/view?usp=drive_link
+BUG-004,Login,TC_UIUX_004,RQ1,"On the Login screen, the empty space above and below the email field (top/bottom padding) is larger than the design specifies, making the field taller than intended.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,Padding matches the XD design.,Padding is larger than the XD design.,Open,https://drive.google.com/file/d/1s9XmV63ly6V59NjrNO7SOPGlrb-Om_3v/view?usp=drive_link
+BUG-005,Login,TC_UIUX_005,RQ1,"On the Login screen, the empty space above and below the password field (top/bottom padding) is larger than the design specifies, making the field taller than intended.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,Padding matches the XD design.,Padding is larger than the XD design.,Open,https://drive.google.com/file/d/1HmyVDPNEdemPnVVXrwuFkSLlRQYv9BiK/view?usp=drive_link
+BUG-006,Login,TC_UIUX_006,RQ1,"On the Login screen, the empty space above and below the (تسجيل الدخول / Login) button is larger than the design specifies, making the button taller than intended.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,Padding matches the XD design.,Padding is larger than the XD design.,Open,
+BUG-007,Login,TC_UIUX_007,RQ1,"On the Login screen, the inner left/right spacing of the (تسجيل الدخول / Login) button is smaller than the design specifies, so the button looks narrower than intended.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,Padding matches the XD design.,Padding is smaller than the XD design.,Open,https://drive.google.com/file/d/1Vt-4dd5hondl5qdtCW5IxFzObS-qt7i-/view?usp=sharing
+BUG-008,Login,TC_UIUX_008,RQ1,"On the Login screen, the text on the (تسجيل الدخول / Login) button uses a different font from the one specified in the design.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,The button font type matches the XD design.,The button font type differs from the XD design.,Open,
+BUG-009,Login,TC_UIUX_009,RQ1,"On the Login screen, the (إنشاء حساب جديد / Create new account) link is shown as plain text without an underline, although the design shows it underlined to indicate it is a clickable link.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,The (إنشاء حساب جديد) text is underlined.,The text is displayed without an underline.,Open,
+BUG-010,Login,TC_UIUX_010,RQ1,"On the Login screen, the forgot-password link wording does not match the design: it reads (هل نسيت كلمة المرور؟) instead of the approved text (نسيت كلمة المرور).",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,Displays (نسيت كلمة المرور).,Displays (هل نسيت كلمة المرور ؟).,Open,https://drive.google.com/file/d/1J7_gX8M_oeWCQ9tzuz0vm7fTLvn9raud/view?usp=drive_link
+BUG-011,Login,TC_UIUX_011,RQ1,"On the Login screen, the social-login icons appear in the wrong order. The design requires the order: Facebook, then Google, then Apple.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,"Order is (Facebook, Google, Apple).","Order is (Apple, Google).",Open,https://drive.google.com/file/d/1IdtdtIJ8Qx_bD477L4jrQPuNBKusOuBz/view?usp=drive_link
+BUG-012,Login,TC_UIUX_012,RQ1,"On the Login screen, not all social-login icons are shown — the Facebook icon is missing. Only the Apple and Google icons appear instead of all three.",The Genie (جني) app is installed and the user is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.",,,Low,Low,Zeyad Hatem,Development Team,"Displays (Facebook, Google, Apple).","Displays (Apple, Google) only.",Open,https://drive.google.com/file/d/13a26Bs8vua84LTMpBqC1faZIm8qRtXnT/view?usp=drive_link
+BUG-013,Forgot Password,TC_UIUX_013,RQ4,"On the Forgot Password screen, the small envelope (e-mail) icon inside the email field is shown in a bold/heavy style instead of the normal weight defined in the design.",The user is on the Login screen and has tapped (نسيت كلمة المرور).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).",,,Low,Low,Zeyad Hatem,Development Team,The icon is displayed in normal weight.,The icon is displayed in bold weight.,Open,https://drive.google.com/file/d/1eHKonXezx2xudyCT-nwqMbtWOQusD20e/view?usp=drive_link
+BUG-014,Forgot Password,TC_UIUX_014,RQ4,"On the Forgot Password screen, the text on the (إرسال / Send) button uses a different font from the one specified in the design.",The user is on the Login screen and has tapped (نسيت كلمة المرور).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).",,,Low,Low,Zeyad Hatem,Development Team,The button font type matches the XD design.,The button font type differs from the XD design.,Open,https://drive.google.com/file/d/1jv9BCR-Pah3DVMLEBxGbdFiXJ6GXeaMu/view?usp=drive_link
+BUG-015,Forgot Password,TC_UIUX_015,RQ4,"On the Forgot Password screen, the inner left/right spacing of the (إرسال / Send) button is smaller than the design specifies, so the button looks narrower than intended.",The user is on the Login screen and has tapped (نسيت كلمة المرور).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).",,,Low,Low,Zeyad Hatem,Development Team,Padding matches the XD design.,Padding is smaller than the XD design.,Open,https://drive.google.com/file/d/1FnyTHimmWR4HyPxGpjckVbIlpXEnJ3VE/view?usp=drive_link
+BUG-016,Forgot Password,TC_UIUX_016,RQ4,"On the Forgot Password screen, the vertical gaps (margins) between the fields are larger than the design specifies.",The user is on the Login screen and has tapped (نسيت كلمة المرور).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).",,,Low,Low,Zeyad Hatem,Development Team,Field margins match the XD design.,Field margins are larger than the XD design.,Open,https://drive.google.com/file/d/1LQydzonkksQWnfpFdc192cZ2okNblzaI/view?usp=drive_link
+BUG-017,Forgot Password,TC_UIUX_017,RQ4,"On the Forgot Password screen, tapping the numeric (code) field opens the full text keyboard instead of the numeric keypad, which makes entering the code harder and more error-prone.",The user is on the Login screen and has tapped (نسيت كلمة المرور).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).",,,Low,Low,Zeyad Hatem,Development Team,A numeric keypad is shown.,A full keyboard is shown.,Open,https://drive.google.com/file/d/1zWO5aA1pGrnTGrnooMq5q5edLOIHtgPe/view?usp=drive_link
+BUG-018,Register,TC_UIUX_018,RQ2,"On the Registration screen, the text on the (إنشاء حساب / Create account) button uses a different font from the one specified in the design.",The user is on the Login screen and has tapped (إنشاء حساب جديد).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,Low,Low,Zeyad Hatem,Development Team,The button font type matches the XD design.,The button font type differs from the XD design.,Open,https://drive.google.com/file/d/1DuXNUrbVFtFG7oUyWCYSW6F48o5MD03K/view?usp=drive_link
+BUG-019,Register,TC_UIUX_019,RQ2,"On the Registration screen, the inner left/right spacing of the (إنشاء حساب / Create account) button is smaller than the design specifies, so the button looks narrower than intended.",The user is on the Login screen and has tapped (إنشاء حساب جديد).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,Low,Low,Zeyad Hatem,Development Team,Padding matches the XD design.,Padding is smaller than the XD design.,Open,https://drive.google.com/file/d/1vb-MuhypP79NnqjF4Tcb_iSS8qtbeEYR/view?usp=drive_link
+BUG-020,Register,TC_UIUX_020,RQ2,"On the Registration screen, the icons inside the input fields are shown in a bold/heavy style instead of the normal weight defined in the design.",The user is on the Login screen and has tapped (إنشاء حساب جديد).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,Low,Low,Zeyad Hatem,Development Team,The field icons are displayed in normal weight.,The field icons are displayed in bold weight.,Open,https://drive.google.com/file/d/16HgzvlRphEmLWMC6ce0-lIxy63rEuE6m/view?usp=drive_link
+BUG-021,Register,TC_UIUX_021,RQ2,"On the Registration screen, the vertical gaps (margins) between the fields are larger than the design specifies.",The user is on the Login screen and has tapped (إنشاء حساب جديد).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,Low,Low,Zeyad Hatem,Development Team,Field margins match the XD design.,Field margins are larger than the XD design.,Open,https://drive.google.com/file/d/1Dg9P_dZS0BRh_rmM6Wocy6n4GLsaltO_/view?usp=drive_link
+BUG-022,Register,TC_UIUX_022,RQ2,"On the Registration screen, the page title wording does not match the text defined in the design (a spelling/wording mismatch in the title).",The user is on the Login screen and has tapped (إنشاء حساب جديد).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,Medium,Medium,Zeyad Hatem,Development Team,Title displays (إنشاد حساب جديد).,Title displays (إنشاء حساب جديد).,Open,https://drive.google.com/file/d/1BRwHgLW2lwZSfoHI6NyOEVZunKK5yh3Q/view?usp=drive_link
+BUG-023,Register,TC_UIUX_023,RQ2,"On the Registration screen, the 'show/hide password' eye icon looks greyed-out (disabled) when the screen first opens, so the user cannot tell that it is tappable to reveal the password.",The user is on the Login screen and has tapped (إنشاء حساب جديد).,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,Low,Low,Zeyad Hatem,Development Team,The eye icon is visible and enabled by default.,The eye icon appears disabled until the user interacts with it.,Open,https://drive.google.com/file/d/1OV1Y7IDHtqIk8YWrOkX1GVpI8o2jXvqb/view?usp=drive_link
+BUG-024,Password Reset Email,TC_UIUX_024,RQ4,"On the password-reset screen, the title (إعادة تعيين كلمة مرور) is shown in a different font size from the size defined in the design.",The user has requested a password reset and reached the reset/verification screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter the email and continue.",,,Low,Low,Zeyad Hatem,Development Team,Title font size matches the XD design.,Title font size differs from the XD design.,Open,https://drive.google.com/file/d/1bRcsYfSapPbDjJ3ovyoR3bT73xcYFQYe/view?usp=drive_link
+BUG-025,Password Reset Email,TC_UIUX_025,RQ4,"On the verification (enter code) screen, the title (أرسلنا لك رمز التأكيد الخاص بك) is shown in a different font size from the size defined in the design.",The user has requested a password reset and reached the reset/verification screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter the email and continue.",,,Low,Low,Zeyad Hatem,Development Team,Title font size matches the XD design.,Title font size differs from the XD design.,Open,https://drive.google.com/file/d/1EKKM3BD-_N1-wplghppd0bfbo6wNtT9l/view?usp=drive_link
+BUG-026,Password Reset Email,TC_UIUX_026,RQ4,"On the password-reset screen, the vertical gaps (margins) between the fields are larger than the design specifies.",The user has requested a password reset and reached the reset/verification screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter the email and continue.",,,Low,Low,Zeyad Hatem,Development Team,Field margins match the XD design.,Field margins are larger than the XD design.,Open,https://drive.google.com/file/d/1qtbkJUQbKB24Q8KU_FCSwhMYw6imHMYY/view?usp=drive_link
+BUG-027,Password Reset Email,TC_UIUX_027,RQ4,"On the verification (enter code) screen, the (إعادة إرسال رمز تأكيد / Resend code) text is shown as plain text without an underline, although the design shows it underlined to indicate it is clickable.",The user has requested a password reset and reached the reset/verification screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter the email and continue.",,,Low,Low,Zeyad Hatem,Development Team,The (إعادة إرسال رمز جديد) text is underlined.,The text is displayed without an underline.,Open,https://drive.google.com/file/d/1kux3V_vKTRiemN83ECLlLUDzLSG9R1iw/view?usp=drive_link
+BUG-028,Password Reset Email,TC_UIUX_028,RQ4,"On the password-reset screen, an extra (إرسال / Send) button is displayed even though this button does not exist in the design for this screen.",The user has requested a password reset and reached the reset/verification screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter the email and continue.",,,High,High,Zeyad Hatem,Development Team,The (إرسال) button is not displayed.,The (إرسال) button is displayed.,Open,https://drive.google.com/file/d/1TNnN6kIvCTVPihtFwANqYq-GQGq_CNUU/view?usp=drive_link
+BUG-029,Password Reset Email,TC_UIUX_029,RQ4,"On the password-reset screen, the input fields have a black border, whereas the design specifies a grey border.",The user has requested a password reset and reached the reset/verification screen.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter the email and continue.",,,Low,Low,Zeyad Hatem,Development Team,The field border is gray.,The field border is black.,Open,https://drive.google.com/file/d/1Bv2Imf0p_3rijDxoJaNTUvuDPH3Byugc/view?usp=drive_link
+BUG-030,Verification,TC_UIUX_030,RQ2,"After the user completes registration, the e-mail/OTP verification screen is skipped entirely and the user is taken straight to the Home screen, so the new account is never verified.",The user has filled and submitted the registration form.,"1. Open the Genie (جني) app.
+ 2. Navigate to the Login screen.
+ 3. Tap (إنشاء حساب جديد).
+ 4. Enter all fields and submit.",,,High,High,Zeyad Hatem,Development Team,The verification page is displayed.,The user is routed to the Home page directly.,Open,https://drive.google.com/file/d/1egWYnDWPbYr3rZTUOI-r1a96z-6J6oO1/view?usp=drive_link
+BUG-031,Categories,TC_UIUX_031,RQ9,"On the Categories screen, the screen title does not match the title (text/style) defined in the design.",The user is logged in and has opened the (الفئات) tab.,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.",,,Low,Medium,Zeyad Hatem,Development Team,The screen title matches the XD design.,The screen title does not match the XD design.,Open,
+BUG-032,Categories,TC_UIUX_032,RQ9,"On the Categories screen, the gap between the title and the subtitle, and the gaps between the main category items, are larger than the design specifies.",The user is logged in and has opened the (الفئات) tab.,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.",,,Low,Low,Zeyad Hatem,Development Team,Margins match the XD design.,Margins are larger than the XD design.,Open,
+BUG-033,Categories,TC_UIUX_033,RQ9,"In the bottom navigation bar, the (الجديد / New) icon does not match the icon defined in the design.",The user is logged in and has opened the (الفئات) tab.,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.",,,Low,Low,Zeyad Hatem,Development Team,The (الجديد) icon matches the XD design.,The (الجديد) icon does not match the XD design.,Open,
+BUG-034,Categories,TC_UIUX_034,RQ9,"On the Categories screen, the colour of the icon inside the search box does not match the colour defined in the design.",The user is logged in and has opened the (الفئات) tab.,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.",,,Low,Low,Zeyad Hatem,Development Team,The icon color matches the XD design.,The icon color does not match the XD design.,Open,
+BUG-035,Categories,TC_UIUX_035,RQ9,"On the Categories screen, the shape/style of the search box does not match the design.",The user is logged in and has opened the (الفئات) tab.,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.",,,Low,Low,Zeyad Hatem,Development Team,The search-box style matches the XD design.,The search-box style does not match the XD design.,Open,
+BUG-036,Categories,TC_UIUX_036,RQ9,"On the Categories screen, the text inside the search box uses a different font from the one defined in the design.",The user is logged in and has opened the (الفئات) tab.,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.",,,Low,Low,Zeyad Hatem,Development Team,The font type matches the XD design.,The font type does not match the XD design.,Open,
+BUG-037,Categories,TC_UIUX_037,RQ9,"On the Categories screen, the search-box placeholder text (عايز جني يوصلك بإيه؟) does not match the wording defined in the design.",The user is logged in and has opened the (الفئات) tab.,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.",,,Low,Low,Zeyad Hatem,Development Team,The placeholder matches the XD design.,The placeholder does not match the XD design.,Open,
+BUG-038,Edit Profile,TC_UIUX_038,RQ21,"On the Edit Profile screen, the screen title reads (تعديل حساب) instead of the required wording (تعديل البيانات).",The user is logged in and has opened (حسابي) > (تعديل البيانات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تعديل البيانات).",,,Low,Low,Zeyad Hatem,Development Team,Title displays (تعديل البيانات).,Title displays (تعديل حساب).,Open,https://drive.google.com/file/d/1hiAhnUBpd4FW0hktzoFpI4Bd3tq-Pp-R/view?usp=drive_link
+BUG-039,Edit Profile,TC_UIUX_039,RQ21,"On the Edit Profile screen, the space above the screen title (top margin) is much smaller than the design specifies, so the title sits too close to the top of the screen.",The user is logged in and has opened (حسابي) > (تعديل البيانات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تعديل البيانات).",,,Low,Low,Zeyad Hatem,Development Team,The top margin matches the XD design.,The top margin is much smaller than the XD design.,Open,https://drive.google.com/file/d/1Nre1FJiE-rtR54K3Q9LSRvjF8NOMXiR3/view?usp=drive_link
+BUG-040,Edit Profile,TC_UIUX_040,RQ21,"On the Edit Profile screen, the profile photo is displayed in a different shape from the one defined in the design.",The user is logged in and has opened (حسابي) > (تعديل البيانات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تعديل البيانات).",,,Low,Low,Zeyad Hatem,Development Team,The photo shape matches the XD design.,The photo shape does not match the XD design.,Open,https://drive.google.com/file/d/1dFOs7cDssMENbkbYLE-kb71TfTE7af_f/view?usp=drive_link
+BUG-041,Edit Profile,TC_UIUX_041,RQ21,"On the Edit Profile screen, the 'edit photo' icon is different from the icon defined in the design.",The user is logged in and has opened (حسابي) > (تعديل البيانات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تعديل البيانات).",,,Low,Medium,Zeyad Hatem,Development Team,The edit-photo icon matches the XD design.,The edit-photo icon does not match the XD design.,Open,https://drive.google.com/file/d/1pzfSIMDC-gy_P09w3agoFci-dbw5NeDz/view?usp=drive_link
+BUG-042,Edit Profile,TC_UIUX_042,RQ21,"On the Edit Profile screen, the space above and below the name, phone and e-mail fields (padding) is larger than the design specifies, making the fields taller than intended.",The user is logged in and has opened (حسابي) > (تعديل البيانات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تعديل البيانات).",,,Low,Low,Zeyad Hatem,Development Team,Field padding matches the XD design.,Field padding is larger than the XD design.,Open,https://drive.google.com/file/d/1VzvGhrjLiFxt9sS79nd1M_HbABA4ICdK/view?usp=drive_link
+BUG-043,Edit Profile,TC_UIUX_043,RQ21,"On the Edit Profile screen, the text on the (حفظ التغييرات / Save changes) button uses a different font from the one defined in the design.",The user is logged in and has opened (حسابي) > (تعديل البيانات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تعديل البيانات).",,,Low,Low,Zeyad Hatem,Development Team,The button font type matches the XD design.,The button font type differs from the XD design.,Open,
+BUG-044,Edit Profile,TC_UIUX_044,RQ21,"On the Edit Profile screen, the icon inside the mobile-number field does not match the icon defined in the design.",The user is logged in and has opened (حسابي) > (تعديل البيانات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تعديل البيانات).",,,Low,Low,Zeyad Hatem,Development Team,The mobile-field icon matches the XD design.,The mobile-field icon does not match the XD design.,Open,
+BUG-045,Edit Profile,TC_UIUX_045,RQ21,"On the Edit Profile screen, the e-mail and mobile-number fields appear in the wrong order compared with the required layout.",The user is logged in and has opened (حسابي) > (تعديل البيانات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تعديل البيانات).",,,Low,Medium,Zeyad Hatem,Development Team,The email and mobile fields are arranged as required.,The email and mobile fields are not arranged as required.,Open,
+BUG-046,Edit Profile,TC_UIUX_046,RQ21,"On the Edit Profile screen, the colour of the text inside the fields does not match the colour required by the design.",The user is logged in and has opened (حسابي) > (تعديل البيانات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تعديل البيانات).",,,Low,Low,Zeyad Hatem,Development Team,The field text color matches the requirement.,The field text color does not match the requirement.,Open,https://drive.google.com/file/d/1vpa2KYuqWDmOyxlN5X5fgGyfedgrjEVk/view?usp=drive_link
+BUG-047,Settings,TC_UIUX_047,RQ24,"On the Settings screen, the space above the screen title (top margin) is much smaller than the design specifies.",The user is logged in and has opened (حسابي) > (الإعدادات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (الإعدادات).",,,Low,Low,Zeyad Hatem,Development Team,The top margin matches the XD design.,The top margin is much smaller than the XD design.,Open,
+BUG-048,Settings,TC_UIUX_048,RQ24,"On the Settings screen, the option label reads (الإشعارات) instead of the required wording (التنبيهات).",The user is logged in and has opened (حسابي) > (الإعدادات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (الإعدادات).",,,Low,Low,Zeyad Hatem,Development Team,Displays (التنبيهات).,Displays (الإشعارات).,Open,https://drive.google.com/file/d/1ZYTNo5pp5tiV_mDa_4xLMnMB4aucx_RI/view?usp=drive_link
+BUG-049,Settings,TC_UIUX_049,RQ24,"On the Settings screen, the toggle-switch colour does not match the app's brand purple colour.",The user is logged in and has opened (حسابي) > (الإعدادات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (الإعدادات).",,,Low,Low,Zeyad Hatem,Development Team,The toggle color is the brand purple.,The toggle color is not the brand purple.,Open,https://drive.google.com/file/d/1rg4myoXs5kj1KsjF0ygjdYSdzjnvFP2r/view?usp=drive_link
+BUG-050,Settings,TC_UIUX_050,RQ24,"On the Settings screen, the city name is shown as (بدر) instead of the full required name (مدينة بدر).",The user is logged in and has opened (حسابي) > (الإعدادات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (الإعدادات).",,,Low,Low,Zeyad Hatem,Development Team,Displays (مدينة بدر).,Displays (بدر).,Open,https://drive.google.com/file/d/1u5Ce1b71wyST-mnbE1DCzDxek60reted/view?usp=drive_link
+BUG-051,List of Services,TC_UIUX_051,RQ13,"On the services-list screen, the top navigation bar (top app bar) is missing, although it is present in the design.",The user is logged in and has opened (الفئات) > (الكترونيات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.
+ 4. Select (الكترونيات).",,,Medium,Low,Zeyad Hatem,Development Team,The top navigation bar is present as in the XD design.,The top navigation bar is missing.,Open,https://drive.google.com/file/d/1MzUPUkCUFl1ED7EAZ2BPoFHG462fjedy/view?usp=drive_link
+BUG-052,List of Services,TC_UIUX_052,RQ13,"On the services-list screen, the card colour does not match the design and the cards have no drop shadow.",The user is logged in and has opened (الفئات) > (الكترونيات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.
+ 4. Select (الكترونيات).",,,Low,Low,Zeyad Hatem,Development Team,The card color matches the XD design and has the required shadow.,The card color does not match and the card has no shadow.,Open,https://drive.google.com/file/d/1geU_5kVYPXlky1Sv3qKxEJUy4moM93ax/view?usp=drive_link
+BUG-053,List of Services,TC_UIUX_053,RQ13,"On the services-list screen, the card is missing the divider line that should separate the photo from the text details.",The user is logged in and has opened (الفئات) > (الكترونيات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.
+ 4. Select (الكترونيات).",,,Low,Low,Zeyad Hatem,Development Team,The card shows a divider line between photo and details.,The card has no divider line.,Open,https://drive.google.com/file/d/19_I9EEIhurl70pIvNvVaWdGpyl5bU_l-/view?usp=drive_link
+BUG-054,List of Services,TC_UIUX_054,RQ13,"On the services-list screen, the discount text is not underlined, although the design shows it underlined.",The user is logged in and has opened (الفئات) > (الكترونيات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.
+ 4. Select (الكترونيات).",,,Low,Low,Zeyad Hatem,Development Team,The discount text is underlined.,The discount text is not underlined.,Open,https://drive.google.com/file/d/1FceRbrwtGwlcQfVQRNI_Cxfklkf2Grkd/view?usp=drive_link
+BUG-055,List of Services,TC_UIUX_055,RQ13,"On the services-list screen, the space above the screen title (top margin) is much smaller than the design specifies.",The user is logged in and has opened (الفئات) > (الكترونيات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.
+ 4. Select (الكترونيات).",,,Low,Low,Zeyad Hatem,Development Team,The top margin matches the XD design.,The top margin is much smaller than the XD design.,Open,https://drive.google.com/file/d/1f8QivMCn6X3Dzgi3juBWQf1roAfIS9nS/view?usp=drive_link
+BUG-056,About Us,TC_UIUX_056,RQ25,"On the About Us screen, the space above the screen title (top margin) is much smaller than the design specifies.",The user is logged in and has opened (حسابي) > (عن التطبيق).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (عن التطبيق).",,,Low,Low,Zeyad Hatem,Development Team,The top margin matches the XD design.,The top margin is much smaller than the XD design.,Open,
+BUG-057,About Us,TC_UIUX_057,RQ25,"On the About Us screen, the phone icon in the 'Contact us' section does not match the icon defined in the design.",The user is logged in and has opened (حسابي) > (عن التطبيق).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (عن التطبيق).",,,Low,Low,Zeyad Hatem,Development Team,The phone icon matches the XD design.,The phone icon does not match the XD design.,Open,https://drive.google.com/file/d/1f5M19BMftm8NxzeyNwOve5fzftupPzZW/view?usp=drive_link
+BUG-058,About Us,TC_UIUX_058,RQ25,"On the About Us screen, the contact phone number is formatted incorrectly: the international country code and the local number are shown in reverse order.",The user is logged in and has opened (حسابي) > (عن التطبيق).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (عن التطبيق).",,,Low,Low,Zeyad Hatem,Development Team,The number is formatted with the country code followed by the local number.,The country code and local number are reversed.,Open,https://drive.google.com/file/d/11wM5MiXv2SIfzegZ6d3nnSt2GoFJGI8q/view?usp=drive_link
+BUG-059,Privacy,TC_UIUX_059,RQ26,"On the Privacy screen, the space above the screen title (top margin) is much smaller than the design specifies.",The user is logged in and has opened (حسابي) > (الخصوصية).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (الخصوصية).",,,Low,Low,Zeyad Hatem,Development Team,The top margin matches the XD design.,The top margin is much smaller than the XD design.,Open,https://drive.google.com/file/d/1Q5DJ6Dv-xhgckh2_9ObQnm1hLRFCItLn/view?usp=drive_link
+BUG-060,Change Password,TC_UIUX_060,RQ22,"On the Change Password screen, the space above the title (top margin) is much smaller than the design, and the gaps between the on-screen elements do not match the design either.",The user is logged in and has opened (حسابي) > (تغيير كلمة المرور).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تغيير كلمة المرور).",,,Low,Low,Zeyad Hatem,Development Team,Top margin and component margins match the XD design.,Top margin is too small and component margins do not match the XD design.,Open,https://drive.google.com/file/d/14M0LH6hp7LalfHC1SAXVXtWadi8-UiCk/view?usp=drive_link
+BUG-061,Change Password,TC_UIUX_061,RQ22,"On the Change Password screen, the text on the (حفظ التغييرات / Save changes) button uses a different font from the one defined in the design.",The user is logged in and has opened (حسابي) > (تغيير كلمة المرور).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (حسابي) from the bottom navigation.
+ 4. Select (تغيير كلمة المرور).",,,Low,Low,Zeyad Hatem,Development Team,The button font type matches the XD design.,The button font type differs from the XD design.,Open,https://drive.google.com/file/d/1FVxwA5KIcZVBvz-3MyUOh6UtTtBTQDU1/view?usp=drive_link
+BUG-062,Offer Details,TC_UIUX_062,RQ16,"On the Offer Details screen, the gaps between the elements are larger than required and the content container is taller than the design specifies.",The user is logged in and has opened an offer from the (العروض) tab.,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (العروض) from the bottom navigation.
+ 4. Open any offer card.",,,Low,Low,Zeyad Hatem,Development Team,Margins and container height match the XD design.,Margins and container height are larger than required.,Open,https://drive.google.com/file/d/1svCp0gAWiFHpoM4m0V_wAI8DbVEI0Y3s/view?usp=drive_link
+BUG-063,Offer Details,TC_UIUX_063,RQ16,"On the Offer Details screen, the action button is labelled (الحصول على العرض) instead of the required wording (احصل على عرض), and it also uses a different font from the design.",The user is logged in and has opened an offer from the (العروض) tab.,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (العروض) from the bottom navigation.
+ 4. Open any offer card.",,,Low,Low,Zeyad Hatem,Development Team,Button displays (احصل على عرض) with the XD font type.,Button displays (الحصول على العرض) with a different font type.,Open,https://drive.google.com/file/d/1n5f8oUBdRAE0IQyKrvp_xA11iBTk6O8t/view?usp=drive_link
+BUG-064,Offer Details,TC_UIUX_064,RQ16,"On the Offer Details screen, the floating WhatsApp button uses an incorrect icon.",The user is logged in and has opened an offer from the (العروض) tab.,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (العروض) from the bottom navigation.
+ 4. Open any offer card.",,,Low,Low,Zeyad Hatem,Development Team,The floating WhatsApp icon is correct as per the design.,The floating WhatsApp icon is incorrect.,Open,https://drive.google.com/file/d/13OuHulPv70GGkzVkvBOcDGmclkT4iOUG/view?usp=drive_link
+BUG-065,Offer Code,TC_UIUX_065,RQ17,"On the offer-code pop-up (dialog), the width and height of the dialog box do not match the size defined in the design.","The user is logged in, opened an offer and tapped (الحصول على العرض).","1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (العروض) from the bottom navigation.
+ 4. Open any offer card.
+ 5. Tap the (الحصول على العرض) button.",,,Low,Low,Zeyad Hatem,Development Team,The dialog dimensions match the XD design.,The dialog width and height do not match the XD design.,Open,https://drive.google.com/file/d/16PwQXLcGUP0nV5ldNNmluLbiKvuzhkuj/view?usp=drive_link
+BUG-066,Offer Code,TC_UIUX_066,RQ17,"On the offer-code pop-up (dialog), the close (X) icon is incorrect and does not match the icon defined in the design.","The user is logged in, opened an offer and tapped (الحصول على العرض).","1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (العروض) from the bottom navigation.
+ 4. Open any offer card.
+ 5. Tap the (الحصول على العرض) button.",,,Low,Medium,Zeyad Hatem,Development Team,The close icon is correct as per the design.,The close icon is incorrect.,Open,https://drive.google.com/file/d/1NpyAzC1evPVLRMZbWHnqPioGQUI8obbM/view?usp=drive_link
+BUG-067,Services Details,TC_UIUX_067,RQ14,"On the Service Details screen, the information inside the card is not clearly readable (poor contrast/legibility), so the user cannot read the details properly.",The user is logged in and has opened a service card under (الكترونيات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.
+ 4. Select (الكترونيات).
+ 5. Open the (apple) card.",,,High,High,Zeyad Hatem,Development Team,All card details are clear and legible.,The card details are not clear.,Open,https://drive.google.com/file/d/1WoTDQL2BAZLYK3nmmwqsXBKRw6f9ChhI/view?usp=drive_link
+BUG-068,Services Details,TC_UIUX_068,RQ14,"On the Service Details screen, the price information is missing — it is not displayed anywhere in the app although it should be shown.",The user is logged in and has opened a service card under (الكترونيات).,"1. Open the Genie (جني) app and log in.
+ 2. Go to the Home screen.
+ 3. Select (الفئات) from the bottom navigation.
+ 4. Select (الكترونيات).
+ 5. Open the (apple) card.",,,Low,Low,Zeyad Hatem,Development Team,The price details are displayed.,The price details are missing.,Open,https://drive.google.com/file/d/1Dxh7eW_-bL9dosgX078Cy0yv6sxiHzg9/view?usp=drive_link

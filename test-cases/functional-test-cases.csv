@@ -1,0 +1,449 @@
+Test Case ID,Requirement ID,Feature,Test Type,Title of Test Scenario,Description,Pre-condition,Test Steps,Test Data,Environment,Expected Result,Actual Result,Status,TC Priority,Created By,Attachment,Bug ID
+TC_GEN_Login_001,RQ1,Login,Positive Functional,"Verify login with a valid, verified email and password",A registered & verified user can log in and reach Home.,User is registered and verified.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.","Registered account:
+ <test-account-email> / *****","Device: Samsung M12 (6.5"")
+ OS: Android 11
+ Network: Wi-Fi 
+ Emulator blue stacks
+ DESKTOP-07RJS3F 
+ Windows 11 Pro
+ Ram:16.0 GB """"""",User is authenticated and redirected to the Home page.,User is redirected to the Home page.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Login_002,RQ1,Login,Positive Functional,Verify copy the password from the clipboard into the password field,The password field accepts pasted text.,Password is on the clipboard.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,The pasted password is accepted and login works.,Login works with the pasted password.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Login_003,RQ1,Login,Positive Functional,Verify show / hide the password using the eye icon,The eye icon toggles password visibility.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,Password toggles between masked and visible.,Password visibility toggles correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Login_004,RQ1,Login,Positive Functional,Verify (إنشاء حساب جديد) link redirects to the Register page,The create-account link navigates correctly.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,User is redirected to the Register page.,User is redirected correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Login_005,RQ1,Login,Positive Functional,Verify (نسيت كلمة المرور) link redirects to the recovery page,The forgot-password link navigates correctly.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,User is redirected to the password-recovery page.,User is redirected correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Login_006,RQ1,Login,Negative Functional,Verify login with a valid email and an invalid password,Login is rejected when the password is wrong.,User is registered.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,Login fails; 'email or password incorrect' is shown.,Login fails with an error message.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Login_007,RQ1,Login,Negative Functional,Verify login with an invalid email format and a valid password,Login is rejected for a malformed email.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,Login fails; 'email or password incorrect' is shown.,Login fails with an error message.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Login_008,RQ1,Login,Negative Functional,Verify login with an invalid email and an invalid password (format),The app handles both fields invalid without crashing.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,An 'invalid email/password' message is shown.,App throws 'null check operator used on a null value'.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1-ubnzAxx8C1K-lGRCLTPsafjUj28aVXS/view?usp=drive_link,BUG-069
+TC_GEN_Login_009,RQ1,Login,Negative Functional,Verify login with a non-registered email and password,Login is rejected for an account that does not exist.,Email is not registered.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,Username or password not correct' is shown.,Error message is shown; no navigation.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Login_010,RQ1,Login,Negative Functional,Verify login with a valid email/password for an UNVERIFIED account,An unverified account is asked to verify and not allowed straight to Home.,Account exists but the email is not verified.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,A 'check your email to verify the account' message is shown.,The user is taken straight to the Home page without verification.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1_BLCtheUUos8IjIeN-jXYwemLp92o91I/view?usp=drive_link,BUG-070
+TC_GEN_Login_011,RQ1,Login,Negative Functional,Verify login with empty email and empty password,Required-field validation when both fields are empty.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,Email and password are required' messages are shown.,A generic 'validation error' is shown instead of field messages.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1ctgHrgU8GT5mXnft2RsvaP5u2IREduC8/view?usp=drive_link,BUG-071
+TC_GEN_Login_012,RQ1,Login,Negative Functional,Verify login with the password field empty,Validation when only the password is missing.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,A validation error is shown; login blocked.,Validation error is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Login_013,RQ1,Login,Negative Functional,Verify login with the email field empty,Validation when only the email is missing.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,A validation error is shown; login blocked.,Validation error is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Login_014,RQ1,Login,Negative Functional,Verify login with an old (previous) password,A previously-changed password no longer works.,Password was changed earlier.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,Login fails; user is not redirected to Home.,Login fails.,Pass,Low,Zeyad Hatem,—,—
+TC_GEN_Login_015,RQ1,Login,Negative Functional,Verify email case-insensitivity on login,Login behaviour when the email case differs from registration.,A valid account exists (lowercase email).,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",,,Login fails if case differs from the registered email (or is treated case-insensitively consistently).,Login succeeds despite the different case.,Fail,Medium,Zeyad Hatem,—,BUG-072
+TC_GEN_Login_016,RQ1,Login,Negative Functional,Verify the user cannot navigate back to Login after a successful login,The back button does not return to the Login screen after login.,User has logged in.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Log in, then press the device Back button.",,,The user cannot go back to the Login screen.,The user can return to the Login screen.,Fail,High,Zeyad Hatem,—,BUG-073
+TC_GEN_Social Login_001,RQ3,Social Login,Positive Functional,Verify the Google icon is clickable,The Google social-login icon responds to a tap.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Google icon.",,,The Google icon is clickable.,The icon is not clickable.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1-BgKVKEkv8S4TBGXwzXa7fktXJiezjRM/view?usp=drive_link,BUG-074
+TC_GEN_Social Login_002,RQ3,Social Login,Positive Functional,Verify the Google account-chooser dialog appears after tapping,The Google account selection dialog opens.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Google icon.",,,The account-chooser dialog is shown.,Nothing happens; the icon is not clickable.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/19kGTmAPAtOAd4olwsJRqsYy0vKGAPQRi/view?usp=drive_link,BUG-075
+TC_GEN_Social Login_003,RQ3,Social Login,Positive Functional,Verify login via the Google icon completes,A full Google sign-in flow.,A Google account is available.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Google icon and pick an account.",,,Login via Google succeeds.,The icon is not clickable; login cannot start.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1ibcEp2vX0k8bI5L3b8BunS0a_UiSh9UV/view?usp=drive_link,BUG-076
+TC_GEN_Social Login_004,RQ3,Social Login,Positive Functional,Verify the Apple icon is clickable,The Apple social-login icon responds to a tap.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Apple icon.",,,The Apple icon is clickable.,The icon is not clickable.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1OuG4DjW7FakhWK3dkM9Yn5LxLOXD1KM1/view?usp=drive_link,BUG-077
+TC_GEN_Social Login_005,RQ3,Social Login,Positive Functional,Verify the Apple account-chooser dialog appears after tapping,The Apple account selection dialog opens.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Apple icon.",,,The account-chooser dialog is shown.,Nothing happens; the icon is not clickable.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1RzAxT7LKPi8oDpRO3oORCmEz40EeZ31v/view?usp=drive_link,BUG-078
+TC_GEN_Social Login_006,RQ3,Social Login,Positive Functional,Verify login via the Apple icon completes,A full Apple sign-in flow.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Apple icon.",,,Login via Apple succeeds.,The icon is not clickable; login cannot start.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1lEnx1-9bvC5ZOIL_XHldOU125_B0uEen/view?usp=drive_link,BUG-079
+TC_GEN_Social Login_007,RQ3,Social Login,Positive Functional,Verify the Facebook icon is clickable,The Facebook social-login icon responds to a tap.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Facebook icon.",,,The Facebook icon is clickable.,The Facebook icon does not exist on the screen.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1HfLf6Yx2Xb3QCOBUcEpabYKTrnBxClLS/view?usp=drive_link,BUG-080
+TC_GEN_Social Login_008,RQ3,Social Login,Positive Functional,Verify login via the Facebook icon completes,A full Facebook sign-in flow.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Facebook icon.",,,Login via Facebook succeeds.,The Facebook icon does not exist; login cannot start.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1ZuyYSHBm3OouGWns9i_MG8d1yHJFO8uH/view?usp=drive_link,BUG-081
+TC_GEN_Register_001,RQ2,Register,Positive Functional,Verify register with all valid data,A new account is created with valid inputs.,Email is not already registered.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,A new account is created and navigates to Home.,Account created successfully.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Register_002,RQ2,Register,Positive Functional,Verify register with a name containing a space in the middle,A normal two-word name is accepted.,Name has a space in the middle.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,A new account is created.,Account created successfully.,Pass,Low,Zeyad Hatem,—,—
+TC_GEN_Register_003,RQ2,Register,Positive Functional,Verify register with an Arabic name,Arabic names are accepted.,Name has Arabic characters.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,A new account is created.,Account created successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_004,RQ2,Register,Positive Functional,Verify register with special characters / numbers in the password,The password accepts symbols and digits (≥6).,Password length ≥ 6.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,A new account is created.,Account created successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_005,RQ2,Register,Positive Functional,Verify show / hide the password and confirm-password fields,The eye icon works on both password fields.,Password ≥ 6.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,The user can show and hide both fields.,Show/hide works on both fields.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_006,RQ2,Register,Positive Functional,Verify navigate from Register to the Login page,(تسجيل الدخول) navigates back to Login.,The login link is visible.,"1. Open Register.
+ 2. Tap (تسجيل الدخول).",,,The user is navigated to the Login page.,Navigation works.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_007,RQ2,Register,Negative Functional,Verify register with the name field empty,Required validation for the name field.,App is accessible.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'هذا الحقل مطلوب' is shown.,Error 'هذا الحقل مطلوب' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_008,RQ2,Register,Negative Functional,Verify register with special characters in the name,Special characters in the name are rejected.,App is accessible.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error is shown; the account is not created.,The account is created successfully (special chars accepted).,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1wg7X71qOFNW7JNvW5offRSjD4O-K37Ga/view?usp=drive_link,BUG-082
+TC_GEN_Register_009,RQ2,Register,Negative Functional,Verify register with numbers in the name,Numbers in the name are rejected.,App is accessible.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error is shown; the account is not created.,The account is created successfully (numbers accepted).,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1d3Br3buQpLfvIdqbaOcROA8r-HGLP-nn/view?usp=drive_link,BUG-083
+TC_GEN_Register_010,RQ2,Register,Negative Functional,Verify register with a name shorter than 3 characters,The minimum-length rule for the name.,Name is one or two characters.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'علي الاقل ادخل 3 حروف' is shown.,Error 'هذا الحقل مطلوب' is shown (wrong message).,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1sYeHsX-fZgMzGn1nTPU5gxTy8hGaJmzF/view?usp=drive_link,BUG-084
+TC_GEN_Register_011,RQ2,Register,Negative Functional,Verify register with a name longer than allowed (18+ chars),The maximum-length rule for the name.,Name is longer than the limit.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'the name entered is invalid' is shown.,The account is created and the full name is not shown.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1APfnmGI_tZpts3xcLuxjuO6urvFta_iv/view?usp=drive_link,BUG-085
+TC_GEN_Register_012,RQ2,Register,Negative Functional,Verify register with spaces-only input in Name/Password/Confirm,Fields reject input made of spaces only.,Fields are visible.,"1. Open Register.
+ 2. Enter spaces only in Name, Password and Confirm.
+ 3. Submit.",,,An error 'لا يصلح ادخل مسافات فقط في الحقل' is shown.,The account is created successfully.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1Ogot4Gy6MQ8TT6qKnlFtGpN7vSGb9U-j/view?usp=drive_link,BUG-086
+TC_GEN_Register_013,RQ2,Register,Negative Functional,Verify register with an invalid phone number (013/014/016 prefix),Non-existent mobile prefixes are rejected.,Phone is invalid.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'ادخل رقم هاتف صحيح' is shown.,The account is created successfully.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1l8iI6vHhw-hUEsV4fkv4AJ6l_lOlpk7J/view?usp=drive_link,BUG-087
+TC_GEN_Register_014,RQ2,Register,Negative Functional,Verify register with a phone number longer than 11 digits,The upper-length rule for the phone.,Phone is longer than 11 digits.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'ادخل رقم هاتف صحيح' is shown.,Error 'ادخل رقم هاتف صحيح' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_015,RQ2,Register,Negative Functional,Verify register with a phone number shorter than 11 digits,The lower-length rule for the phone.,Phone is shorter than 11 digits.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'ادخل رقم هاتف صحيح' is shown.,Error 'ادخل رقم هاتف صحيح' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_016,RQ2,Register,Negative Functional,Verify register with the phone field empty,Required validation for the phone field.,App is accessible.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'هذا الحقل مطلوب' is shown.,Error 'ادخل رقم هاتف صحيح' is shown (wrong message).,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/13MWTnErbdwvh9mkRT4KjMEmnHwZGAVp2/view?usp=drive_link,BUG-088
+TC_GEN_Register_017,RQ2,Register,Negative Functional,Verify register with special characters / letters / spaces in the phone,The phone field rejects non-numeric input.,App is accessible.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'ادخل رقم هاتف صحيح' is shown.,Error 'ادخل رقم هاتف صحيح' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_018,RQ2,Register,Negative Functional,Verify register with Arabic digits in the phone number,Arabic-Indic digits are handled in the phone field.,User is on the Register screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,Arabic digits are accepted (or clearly handled) and the account is created.,Arabic digits are rejected with 'ادخل رقم هاتف صحيح'.,Fail,Medium,Zeyad Hatem,—,BUG-089
+TC_GEN_Register_019,RQ2,Register,Negative Functional,Verify register with an invalid email format,Malformed emails are rejected.,App is accessible.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'من فضلك ادخل بريد الكتروني صحيح' is shown.,Error 'من فضلك ادخل بريد الكتروني صحيح' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_020,RQ2,Register,Negative Functional,Verify register with the email field empty,Required validation for the email field.,App is accessible.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'هذا الحقل مطلوب' is shown.,Error 'من فضلك ادخل بريد الكتروني صحيح' is shown (wrong message).,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1K3GXzkIj9CeiDqhscrQ59usFiLrEUqSn/view?usp=drive_link,BUG-090
+TC_GEN_Register_021,RQ2,Register,Negative Functional,Verify register with the password field empty,Required validation for the password field.,App is accessible.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'هذا الحقل مطلوب' is shown.,Error 'هذا الحقل مطلوب' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_022,RQ2,Register,Negative Functional,Verify register with a password shorter than 6 characters,The minimum-length rule for the password.,App is accessible.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'علي الاقل ادخل 6 حروف' is shown.,Error 'هذا الحقل مطلوب' is shown (wrong message).,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1bH1C2nT6jcdBCTSyC1qGKrzACmouOq20/view?usp=drive_link,BUG-091
+TC_GEN_Register_023,RQ2,Register,Negative Functional,Verify register with the confirm-password field empty,Required validation for confirm password.,App is accessible.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'هذا الحقل مطلوب' is shown.,Error 'هذا الحقل مطلوب' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_024,RQ2,Register,Negative Functional,Verify register when password and confirm password do not match,Mismatch is rejected.,Password ≥ 6.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",,,An error 'كلمة المرور غير متطابقة' is shown.,Error 'كلمة المرور غير متطابقة' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Register_025,RQ2,Register,Negative Functional,Verify prevent duplicate registration with an already-used email,The same email cannot register twice.,Email is already registered.,"1. Open Register.
+ 2. Register once.
+ 3. Register again with the same email.",,,An error 'لا يصلح ادخال نفس الميل مرتين' is shown.,A generic 'validation error' is shown.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1wQAUguSu8JrLZJyrTEjuXtGpeCFqNRGv/view?usp=drive_link,BUG-092
+TC_GEN_Edit Profile_001,RQ21,Edit Profile,Positive Functional,Verify (تعديل البيانات) link redirects correctly,The edit-profile entry opens the correct screen.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The (تعديل الحساب) screen opens.,The screen opens correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_002,RQ21,Edit Profile,Positive Functional,"Verify update name, email and mobile with valid values",A full profile update succeeds.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The profile is updated with 'تم تغير البيانات بنجاح'.,Profile updated successfully.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_003,RQ21,Edit Profile,Positive Functional,Verify update a single field only (email) and keep the rest,Partial updates persist correctly.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,Only the email is updated; other fields remain unchanged.,Email updated; other fields unchanged.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_004,RQ21,Edit Profile,Positive Functional,Verify update the name with an Arabic value,Arabic names are accepted on edit.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The name is updated successfully.,Name updated successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_005,RQ21,Edit Profile,Positive Functional,Verify copy/paste works in the email field,The email field supports paste.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The pasted email is accepted.,Copy/paste does not work in the email field.,Fail,Low,Zeyad Hatem,https://drive.google.com/file/d/1e2LqKaDY-YwTrHXVoN8ajp-aadsko3hB/view?usp=drive_link,BUG-093
+TC_GEN_Edit Profile_006,RQ21,Edit Profile,Positive Functional,Verify update the mobile with a valid new number,A valid mobile update succeeds.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The mobile is updated successfully.,Mobile updated successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_007,RQ21,Edit Profile,Positive Functional,Verify upload a profile picture (jpg / png),Supported image formats upload successfully.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap the change-photo icon and pick an image.",,,The picture is uploaded successfully.,Picture uploaded successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_008,RQ21,Edit Profile,Positive Functional,Verify select multiple pictures at once,Only one picture is taken when several are selected.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap the change-photo icon and select multiple images.",,,Only the first image is used (or an error is shown).,Only one picture is selected.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_009,RQ21,Edit Profile,Positive Functional,Verify edit the existing profile picture,The user can edit (crop/adjust) the picture.,A picture exists.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap to edit the picture.",,,The picture can be edited successfully.,The picture cannot be edited.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1X96ZZ_icC0OITb0SCLZPj9T_uaE1FXg7/view?usp=drive_link,BUG-094
+TC_GEN_Edit Profile_010,RQ21,Edit Profile,Positive Functional,Verify a Delete button exists for the profile picture,The picture can be removed.,A picture exists.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Look for a Delete button on the picture.",,,A Delete button is available.,No working Delete option behaves as expected.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1Teva4KIg1XmKDb5dsuT7TCtTOEnc0f4s/view?usp=drive_link,BUG-095
+TC_GEN_Edit Profile_011,RQ21,Edit Profile,Positive Functional,Verify delete the profile picture,The picture is actually deleted.,A picture exists.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap Delete on the picture.",,,The picture is deleted successfully.,The picture cannot be deleted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/144DoxLEfDxEpfgRtED-8_xvmkOyXrIbk/view?usp=drive_link,BUG-096
+TC_GEN_Edit Profile_012,RQ21,Edit Profile,Positive Functional,Verify the (حفظ التغييرات) button works,Save Changes commits the update.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The Save button works and shows a success message.,Save works as expected.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_013,RQ21,Edit Profile,Positive Functional,Verify the (حذف الحساب) button is present and confirms,The delete-account control exists and prompts.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The delete-account button works and asks for confirmation.,The button works as expected.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_014,RQ21,Edit Profile,Positive Functional,Verify the account is actually deleted via (حذف الحساب),Account deletion completes.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The account is deleted.,An error is shown stating the issue is not yet handled by the developer.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1lLble-XE1nNfVPA4GqNsrBeA5Em_DEms/view?usp=drive_link,BUG-097
+TC_GEN_Edit Profile_015,RQ21,Edit Profile,Positive Functional,Verify the email-field keyboard does not overlay the input,The on-screen keyboard does not cover the email field.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap the email field.",,,The keyboard stays in place and the field remains visible.,The keyboard overlays the field; the text is hidden.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1cVX-0ceoBBRMkSUu7arkbnIZRDZGIz05/view?usp=drive_link,BUG-098
+TC_GEN_Edit Profile_016,RQ21,Edit Profile,Positive Functional,Verify fields are pre-filled with current data on opening,The edit screen loads the existing values.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,"Name, email and mobile are pre-filled with current values.",Fields are pre-filled correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_017,RQ21,Edit Profile,Positive Functional,Verify changed name reflects across Home/Offers/Categories headers,Updated name propagates to all screens.,Name was changed.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The new name appears on all screen headers.,The new name appears everywhere.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_018,RQ21,Edit Profile,Negative Functional,Verify update the name with numbers,Numeric names are rejected on edit.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'name must be characters' is shown.,The system accepts the number.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1cIL0FvovkRR3n8y2DIqDtwp5s2QB3ZGV/view?usp=drive_link,BUG-099
+TC_GEN_Edit Profile_019,RQ21,Edit Profile,Negative Functional,Verify update the name with special characters,Special characters are rejected on edit.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'name must be characters' is shown.,The system accepts the special characters.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1n_tPvrJ1a7B4BWdQcHVqnrgxIOeJL0j2/view?usp=drive_link,BUG-100
+TC_GEN_Edit Profile_020,RQ21,Edit Profile,Negative Functional,Verify update the name with spaces only,A spaces-only name is rejected on edit.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'name must be characters' is shown.,The system accepts spaces only / may block the account.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1al-epcPANXI2gEYSWgxBIQBRzMMfOyf6/view?usp=drive_link,BUG-101
+TC_GEN_Edit Profile_021,RQ21,Edit Profile,Negative Functional,Verify update the name with a leading space,A name starting with a space is rejected.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'يجب الا يحتوى الحقل على رموز' is shown; not updated.,The data is updated with 'تم تغير البيانات بنجاح'.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1A_eOrxN4BtVC6GDnwxVVSfXJyRYJt_DY/view?usp=drive_link,BUG-102
+TC_GEN_Edit Profile_022,RQ21,Edit Profile,Negative Functional,Verify update the name with boundary lengths (3 / 40 / 100 chars),Min/max length handling for the name on edit.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,3 chars OK; 40 OK; 100 rejected with 'name must be 40 digits at most'.,Long names are accepted but not fully displayed.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1wUaXr2IzWa7eDmSoTnVJn-1SOkRWAvQr/view?usp=drive_link,BUG-103
+TC_GEN_Edit Profile_023,RQ21,Edit Profile,Negative Functional,Verify update the name with an empty value,Required validation for the name on edit.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'name is required' is shown.,Error 'name is required' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_024,RQ21,Edit Profile,Negative Functional,Verify update the name with the same existing value,Saving the same name is handled.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The system handles an unchanged value gracefully.,The system accepts the same value as a new change.,Fail,Low,Zeyad Hatem,—,BUG-104
+TC_GEN_Edit Profile_025,RQ21,Edit Profile,Negative Functional,Verify update the email with an IP-style domain (name@10.10.10.10),IP-literal email domains are rejected.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'enter a valid email' is shown.,The system accepts it as a valid email.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1tKR6VxhgP7SzAgahnMhHRtKYe-0YZ6bE/view?usp=drive_link,BUG-105
+TC_GEN_Edit Profile_026,RQ21,Edit Profile,Negative Functional,Verify update the email with the same existing value,Saving the same email is handled.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The system handles an unchanged value gracefully.,The system accepts the same value as a new change.,Fail,Low,Zeyad Hatem,https://drive.google.com/file/d/1hxYfmxIA2Jwl2FHHTHwtfjHTBS_gRQxe/view?usp=drive_link,BUG-106
+TC_GEN_Edit Profile_027,RQ21,Edit Profile,Negative Functional,Verify update the email to one already used by another account,A duplicate email is rejected with a clear message.,Another account uses the email.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'email already registered' (clear) is shown.,An unclear/generic error message is shown.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1RP39odyJ3O4XWqVwLLC4h50Jjrv5BcCf/view?usp=drive_link,BUG-107
+TC_GEN_Edit Profile_028,RQ21,Edit Profile,Negative Functional,Verify update the email with an empty value,Required validation for the email on edit.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'email is required' is shown.,Error is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_029,RQ21,Edit Profile,Negative Functional,Verify update the email with an invalid format (name@domain),Malformed emails are rejected on edit.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'enter a valid email' is shown.,Error 'enter a valid email' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_030,RQ21,Edit Profile,Negative Functional,Verify update the email with a 1-char TLD (name@domain.c),Too-short TLDs are rejected with a clear message.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'enter a valid email' is shown.,An unclear error message is shown.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1mV_seGF973k1R_SsstOwdMKgufaJgMFL/view?usp=drive_link,BUG-108
+TC_GEN_Edit Profile_031,RQ21,Edit Profile,Negative Functional,Verify update the email ending with a trailing hyphen (<test-account-email>-),Trailing-hyphen emails are rejected with a clear message.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'enter a valid email' is shown.,An unclear error message is shown.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1l375aQ69zhlfrgA98azVK1PlXVRu5GLk/view?usp=drive_link,BUG-109
+TC_GEN_Edit Profile_032,RQ21,Edit Profile,Negative Functional,Verify update the email with a short TLD,Single-letter-domain emails are validated.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'من فضلك ادخل بريد الكترونى صحيح' is shown.,The data is updated with 'تم تغير البيانات بنجاح'.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1OcRy0EKcCK_DzNpckzQS7JMzs2tw3aYy/view?usp=drive_link,BUG-110
+TC_GEN_Edit Profile_033,RQ21,Edit Profile,Negative Functional,Verify update the email to an unregistered address,The system flags an unregistered email if required.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'البريد الإلكتروني غير مسجل' is shown.,The data is updated successfully.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1BDPjvm7HIERICUCnD0EeFXa54Wwjmms0/view?usp=drive_link,BUG-111
+TC_GEN_Edit Profile_034,RQ21,Edit Profile,Negative Functional,Verify update the email with a leading space / without @,Malformed email variants are rejected on edit.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'من فضلك ادخل بريد الكترونى صحيح' is shown.,Error 'من فضلك ادخل بريد الكترونى صحيح' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_035,RQ21,Edit Profile,Negative Functional,Verify update the mobile with the same existing value,Saving the same mobile is handled.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The system handles an unchanged value gracefully.,The system accepts the same value as a new change.,Fail,Low,Zeyad Hatem,https://drive.google.com/file/d/1szI7CeHlfUngCCHnSnHn_mgO-Eh24Inc/view?usp=drive_link,BUG-112
+TC_GEN_Edit Profile_036,RQ21,Edit Profile,Negative Functional,Verify update the mobile to one already used by another account,A duplicate mobile is rejected.,Another account uses the mobile.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'enter a valid mobile' is shown.,The system accepts an already-used number.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1VcRF9F6vOeV3Z0MTK01z3oasVjgLWrEm/view?usp=drive_link,BUG-113
+TC_GEN_Edit Profile_037,RQ21,Edit Profile,Negative Functional,Verify update the mobile with a non-Egyptian number,Non-Egyptian numbers are rejected.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'ادخل رقم هاتف صحيح' is shown.,The data is updated successfully.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1P5piYBkykWxGq9azLSoaZW8xof510Ddr/view?usp=drive_link,BUG-114
+TC_GEN_Edit Profile_038,RQ21,Edit Profile,Negative Functional,Verify update the mobile with empty / spaces / letters / special chars,Mobile-field validation for invalid input.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'ادخل رقم هاتف صحيح' (or required) is shown.,Validation error is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_039,RQ21,Edit Profile,Negative Functional,Verify update the mobile with boundary digit counts (11 / 13 digits),Min/max digit handling for the mobile.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,11 digits OK; 13 digits rejected with 'enter correct mobile'.,Behaves as expected.,Pass,Low,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_040,RQ21,Edit Profile,Negative Functional,Verify wrong validation message for empty/space mobile,The correct message is shown for empty/space mobile.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,Message 'هذا الحقل مطلوب' / 'يجب الا يحتوى الحقل على رموز' is shown.,Message 'ادخل رقم هاتف صحيح' is shown (wrong message).,Fail,Low,Zeyad Hatem,https://drive.google.com/file/d/1s0dAuw1XCcLJLm2UvlRe2BAJ1Lq6MPLn/view?usp=drive_link,BUG-115
+TC_GEN_Edit Profile_041,RQ21,Edit Profile,Negative Functional,Verify upload an unsupported file (pdf / word) as a picture,Non-image files are rejected.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap the change-photo icon and pick a pdf/word file.",,,An error 'image only' is shown.,The app allows images only (rejected).,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_042,RQ21,Edit Profile,Negative Functional,Verify upload an unsupported image type (.GIF),.gif is rejected for the profile picture.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap the change-photo icon and pick a .gif.",,,An error 'Unsupported file type' is shown.,The .gif is uploaded successfully (not rejected).,Fail,High,Zeyad Hatem,—,BUG-116
+TC_GEN_Edit Profile_043,RQ21,Edit Profile,Negative Functional,Verify cancel changing the picture without selecting a new one,Cancelling keeps the current picture.,A picture exists.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Start changing the picture, then cancel.",,,The current picture remains unchanged.,The picture is deleted instead.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1afCarxAMRDl6XfVFKFQ6pKm6-SzV2sMH/view?usp=drive_link,BUG-117
+TC_GEN_Edit Profile_044,RQ21,Edit Profile,Negative Functional,Verify save edit with blank mandatory fields (name / email),Required validation when clearing mandatory fields.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,An error 'This field cannot be left blank' is shown.,Error 'من فضلك ادخل بريد الكترونى صحيح' / 'هذا الحقل مطلوب' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_045,RQ21,Edit Profile,Negative Functional,Verify upload an image without saving,An unsaved image is not persisted.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Pick an image but do not save.",,,The image is not uploaded.,The image is not uploaded.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_046,RQ21,Edit Profile,Negative Functional,Verify the Delete key behaviour vs Backspace in fields,Both Delete and Backspace remove characters.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,Both Delete and Backspace remove characters.,The Delete key does not remove characters (only Backspace works).,Fail,Medium,Zeyad Hatem,—,BUG-118
+TC_GEN_Edit Profile_047,RQ21,Edit Profile,Negative Functional,Verify data cannot be changed more than once within 14 days,The edit-frequency limit is enforced.,Data was changed recently.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",,,The data cannot be changed again within 14 days.,The data can be changed multiple times.,Fail,High,Zeyad Hatem,—,BUG-119
+TC_GEN_Edit Profile_048,RQ21,Edit Profile,Positive Non-Functional,Validate save changes on high-speed (4G),Quick save on a fast network.,User is on the edit screen.,"1. Open the app and log in (4G).
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Edit and save.",,,Changes save quickly with a success message.,Saved successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_049,RQ21,Edit Profile,Positive Non-Functional,Validate update under a VPN connection,Updates work over VPN.,VPN is on.,"1. Turn on VPN.
+ 1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Edit and save.",,,Changes save with a success message.,Saved successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_050,RQ21,Edit Profile,Negative Non-Functional,Validate rapidly tap (حفظ التغييرات) multiple times,Duplicate submissions are prevented.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap Save 10+ times quickly.",,,Only one request is processed; extra taps are ignored.,Only one request is processed.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_051,RQ21,Edit Profile,Negative Non-Functional,Validate rapidly tap (حذف الحساب) multiple times,Rapid delete taps are handled.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap Delete-account 10+ times quickly.",,,Only one request is processed; extra taps are ignored.,The system does not handle the rapid clicks.,Fail,High,Zeyad Hatem,—,BUG-120
+TC_GEN_Edit Profile_052,RQ21,Edit Profile,Negative Non-Functional,Validate rapidly tap the edit-picture button multiple times,Rapid edit-picture taps are handled.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap edit-picture 10+ times quickly.",,,Only one request is processed; extra taps are ignored.,Handled correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_053,RQ21,Edit Profile,Negative Non-Functional,Validate save changes on unstable (3G),Save retries/persists on a weak network.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. On 3G, edit and save.",,,Changes save once the connection is restored.,Saved successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_054,RQ21,Edit Profile,Negative Non-Functional,Validate upload a 4 MB picture on slow (3G),Large image upload on a slow network.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. On 3G, upload a ~4MB image.",,,The picture uploads with a success message.,Uploaded successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Edit Profile_055,RQ21,Edit Profile,Negative Non-Functional,Validate turn off the network AFTER an image-edit request,A clear error when the connection drops mid-request.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Pick a picture, tap save, then disable the network before the response.",,,A clear error 'الاتصال بالانترنت غير متوفر' is shown.,An unclear error message is shown.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1fThCagB4WrtZoJLWGKFXfNW_hUFDFgrA/view?usp=drive_link,BUG-121
+TC_GEN_Edit Profile_056,RQ21,Edit Profile,Negative Non-Functional,Validate turn off the network BEFORE the request,A proper offline error before sending.,User is on the edit screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Disable the network, then edit and save.",,,A clear error 'الاتصال بالانترنت غير متوفر' is shown.,Proper offline error is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_001,RQ22,Change Password,Positive Functional,Verify (تغيير كلمة المرور) link redirects correctly,The change-password entry opens the correct screen.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,The (تغيير كلمة المرور) screen opens.,The screen opens correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_002,RQ22,Change Password,Positive Functional,Verify change password with correct current and valid new password,A successful password change.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,The password is updated successfully.,Password updated successfully.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Change Password_003,RQ22,Change Password,Positive Functional,Verify change password meeting complexity rules,A complex password is accepted.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,The password is updated successfully.,Password updated successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_004,RQ22,Change Password,Positive Functional,Verify new password equals confirm password,Matching values are accepted.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,The input is accepted.,Accepted correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_005,RQ22,Change Password,Positive Functional,Verify copy/paste works in the password fields,Paste support in change-password fields.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,The pasted value is accepted.,Paste works correctly.,Pass,Low,Zeyad Hatem,—,—
+TC_GEN_Change Password_006,RQ22,Change Password,Positive Functional,Verify log in again with the new password,The new password works after change.,Password was changed.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,Login with the new password succeeds.,Login succeeds.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_007,RQ22,Change Password,Negative Functional,Verify enter an incorrect current password,A wrong current password is rejected with a clear message.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,An error 'current password is not correct' is shown.,A generic 'validation error' is shown.,Fail,Low,Zeyad Hatem,https://drive.google.com/file/d/1XTB9gjbV_LDZCHC-NiWWhe-c0n-4nfqz/view?usp=drive_link,BUG-122
+TC_GEN_Change Password_008,RQ22,Change Password,Negative Functional,Verify current password must differ from the new password,The new password cannot equal the current one.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,An error is shown; the change is blocked.,The change succeeds even though new == current.,Fail,High,Zeyad Hatem,—,BUG-123
+TC_GEN_Change Password_009,RQ22,Change Password,Negative Functional,Verify new password with boundary lengths (2 / 100 chars),Min/max length handling for the new password.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,2 chars rejected ('at least 6'); over-long rejected.,The system accepts an invalid (too-long) value.,Fail,Medium,Zeyad Hatem,,BUG-124
+TC_GEN_Change Password_010,RQ22,Change Password,Negative Functional,Verify new password in Arabic letters,Language handling for the password.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,The input is accepted/handled per the rule.,The system accepts English only (Arabic rejected unexpectedly).,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1w9bQrgYZ5FoqiNqTWzqtYZu6VDrvYcqH/view?usp=drive_link,BUG-125
+TC_GEN_Change Password_011,RQ22,Change Password,Negative Functional,Verify use a weak password that fails complexity rules,Weak passwords are rejected.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,An error 'Password does not meet complexity rules' is shown.,Error 'ادخل رقم سري صحيح' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_012,RQ22,Change Password,Negative Functional,Verify leave the current-password field blank,Required validation for the current password.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,An error 'Current password is required' is shown.,Error 'ادخل رقم سري صحيح' is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_013,RQ22,Change Password,Negative Functional,Verify new password and confirm do not match,Mismatch is rejected.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,An error 'confirm password does not match' is shown.,Error shown correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_014,RQ22,Change Password,Negative Functional,Verify enter spaces only in the password field,Spaces-only input is rejected.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,A validation error is shown.,Validation error is shown.,Pass,Low,Zeyad Hatem,—,—
+TC_GEN_Change Password_015,RQ22,Change Password,Negative Functional,Verify save without filling any field,Required messages appear for every field.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,"Errors for current, new and confirm password are shown.",The confirm-password field shows no 'required' message.,Fail,Low,Zeyad Hatem,https://drive.google.com/file/d/1Z0n7z6Br_eZBD1vSicXW5spyX3n3ezMu/view?usp=drive_link,BUG-126
+TC_GEN_Change Password_016,RQ22,Change Password,Positive Non-Functional,Validate save on high-speed (4G),Quick save on a fast network.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,The password updates quickly.,Updated successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_017,RQ22,Change Password,Negative Non-Functional,Validate rapidly tap (حفظ التغييرات) multiple times,Duplicate change requests are prevented.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).
+ 4. Tap Save 10+ times quickly.",,,Only one request is processed.,Only one request is processed.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_018,RQ22,Change Password,Negative Non-Functional,Validate save on unstable (3G),Retry/persistence on a weak network.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,Changes save once the connection is restored.,Saved successfully.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_019,RQ22,Change Password,Negative Non-Functional,Validate turn off the network after the request,Offline handling after sending.,User is on the change screen.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).
+ 4. Submit, then disable the network.",,,A 'turn on the internet' error is shown.,Proper error is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Change Password_020,RQ22,Change Password,Negative Non-Functional,Validate turn off the network before the request,Offline handling before sending.,User is on the change screen.,"1. Disable the network.
+ 1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",,,A 'turn on the internet' error is shown.,Proper error is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Logout_001,RQ5,Logout,Positive Functional,Verify log out successfully when logged in,Logout returns the user to the Login screen.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تسجيل الخروج).",,,The user is logged out and returned to the Login screen.,Logged out and redirected to Login.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Logout_002,RQ5,Logout,Positive Functional,Verify the logout button is pressable,The logout control responds.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تسجيل الخروج).",,,The logout button is pressable.,Button is pressable.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Logout_003,RQ5,Logout,Positive Functional,Verify the logout confirmation dialog appears,A confirmation pop-up is shown before logout.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تسجيل الخروج).",,,A confirmation pop-up is shown.,Pop-up is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Logout_004,RQ5,Logout,Positive Functional,Verify last changes are saved after re-login,Data persists after logout and login.,User made changes before logout.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تسجيل الخروج).",,,All last changes are saved and visible after re-login.,Changes are saved.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Logout_005,RQ5,Logout,Negative Non-Functional,Validate rapidly tap the Logout button multiple times,Duplicate logout requests are prevented.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تسجيل الخروج).
+ 4. Tap Logout 10+ times quickly.",,,Only one request is processed.,Only one request is processed.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Logout_006,RQ5,Logout,Negative Non-Functional,Validate rapidly tap the Cancel (الغاء) button multiple times,Duplicate cancel taps are handled.,Logout dialog is open.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تسجيل الخروج).
+ 4. Tap Cancel 10+ times quickly.",,,Only one request is processed.,Only one request is processed.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Logout_007,RQ5,Logout,Negative Non-Functional,Validate log out with the network off (after request),Offline handling after a logout request.,User is logged in.,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تسجيل الخروج).
+ 4. Disable the network after tapping Logout.",,,A 'turn on the internet' error is shown.,Proper error is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Logout_008,RQ5,Logout,Negative Non-Functional,Validate log out with the network off (before request),Offline handling before a logout request.,User is logged in.,"1. Disable the network.
+ 1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تسجيل الخروج).",,,A 'turn on the internet' error is shown.,The user is moved to the Login screen anyway.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1R80BlXpMmFZejMYGlzt5CNg2akMqkN3W/view?usp=drive_link,BUG-127
+TC_GEN_Forgot Password_001,RQ4,Forgot Password,Positive Functional,Verify the Forgot-Password link redirects correctly,The link opens the recovery page.,User is on the Login screen.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (نسيت كلمة المرور).",,,The user is redirected to the password-recovery page.,Redirected correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Forgot Password_002,RQ4,Forgot Password,Positive Functional,Verify enter a valid email on the recovery page (send reset),A reset link/code is sent for a registered email.,User is on the recovery page.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter a valid registered email and submit.",,,A reset link/code is sent to the email.,No message/email is received.,Fail,High,Zeyad Hatem,—,BUG-128
+TC_GEN_Forgot Password_003,RQ4,Forgot Password,Positive Functional,Verify receive the OTP / verification code by email,The verification code reaches the user.,A reset was requested.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter a valid email and open the verification page.",,,The code is sent to the email address.,No code is received.,Fail,High,Zeyad Hatem,—,BUG-129
+TC_GEN_Forgot Password_004,RQ4,Forgot Password,Negative Functional,Verify enter an invalid email format on the recovery page,Malformed emails are rejected on recovery.,User is on the recovery page.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter an invalid email and submit.",,,An error message is shown.,A 'validation error' message is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Forgot Password_005,RQ4,Forgot Password,Negative Functional,Verify forgot password with an unregistered email,No code is sent and a proper message is shown.,Email is not in the database.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter an unregistered email and submit.",,,A message 'الايميل غير مسجل من قبل' is shown; no code sent.,Proper message is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Forgot Password_006,RQ4,Forgot Password,Negative Functional,Verify forgot-password email case sensitivity,Case handling on the recovery email.,A user account exists.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter the email in uppercase and submit.",,,The system handles case consistently / shows a proper message.,Handled correctly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Forgot Password_007,RQ4,Forgot Password,Negative Functional,Verify forgot password with the email field empty,Required validation on the recovery page.,User is on the recovery page.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Leave the email empty and submit.",,,An error 'هذا الحقل مطلوب' / validation error is shown.,Validation error is shown.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Forgot Password_008,RQ4,Forgot Password,Negative Functional,Verify forgot password with an incomplete email,Partial emails are rejected on recovery.,User is on the recovery page.,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter an incomplete email and submit.",,,A validation error is shown.,Validation error is shown.,Pass,Medium,Zeyad Hatem,—,—

@@ -1,0 +1,191 @@
+Bug ID,Test Case ID,Feature,Bug Title,Steps to Reproduce,Expected Result,Actual Result,Severity,Priority,Status,Attachment
+BUG-084,TC_GEN_Register_010,Register,Verify register with a name shorter than 3 characters,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",An error 'علي الاقل ادخل 3 حروف' is shown.,Error 'هذا الحقل مطلوب' is shown (wrong message).,High,Low,Open,https://drive.google.com/file/d/1wg7X71qOFNW7JNvW5offRSjD4O-K37Ga/view?usp=drive_link
+BUG-086,TC_GEN_Register_012,Register,Verify register with spaces-only input in Name/Password/Confirm,"1. Open Register.
+ 2. Enter spaces only in Name, Password and Confirm.
+ 3. Submit.",An error 'لا يصلح ادخل مسافات فقط في الحقل' is shown.,The account is created successfully.,High,High,Open,https://drive.google.com/file/d/1d3Br3buQpLfvIdqbaOcROA8r-HGLP-nn/view?usp=drive_link
+BUG-087,TC_GEN_Register_013,Register,Verify register with an invalid phone number (013/014/016 prefix),"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",An error 'ادخل رقم هاتف صحيح' is shown.,The account is created successfully.,High,Low,Open,https://drive.google.com/file/d/1sYeHsX-fZgMzGn1nTPU5gxTy8hGaJmzF/view?usp=drive_link
+BUG-092,TC_GEN_Register_025,Register,Verify prevent duplicate registration with an already-used email,"1. Open Register.
+ 2. Register once.
+ 3. Register again with the same email.",An error 'لا يصلح ادخال نفس الميل مرتين' is shown.,A generic 'validation error' is shown.,High,High,Open,https://drive.google.com/file/d/1APfnmGI_tZpts3xcLuxjuO6urvFta_iv/view?usp=drive_link
+BUG-095,TC_GEN_Edit Profile_010,Edit Profile,Verify a Delete button exists for the profile picture,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Look for a Delete button on the picture.",A Delete button is available.,No working Delete option behaves as expected.,High,High,Open,https://drive.google.com/file/d/1Ogot4Gy6MQ8TT6qKnlFtGpN7vSGb9U-j/view?usp=drive_link
+BUG-096,TC_GEN_Edit Profile_011,Edit Profile,Verify delete the profile picture,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap Delete on the picture.",The picture is deleted successfully.,The picture cannot be deleted.,High,High,Open,https://drive.google.com/file/d/1l8iI6vHhw-hUEsV4fkv4AJ6l_lOlpk7J/view?usp=drive_link
+BUG-097,TC_GEN_Edit Profile_014,Edit Profile,Verify the account is actually deleted via (حذف الحساب),"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",The account is deleted.,An error is shown stating the issue is not yet handled by the developer.,High,High,Open,https://drive.google.com/file/d/1lLble-XE1nNfVPA4GqNsrBeA5Em_DEms/view?usp=drive_link
+BUG-098,TC_GEN_Edit Profile_015,Edit Profile,Verify the email-field keyboard does not overlay the input,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap the email field.",The keyboard stays in place and the field remains visible.,The keyboard overlays the field; the text is hidden.,High,High,Open,https://drive.google.com/file/d/1cVX-0ceoBBRMkSUu7arkbnIZRDZGIz05/view?usp=drive_link
+BUG-101,TC_GEN_Edit Profile_020,Edit Profile,Verify update the name with spaces only,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'name must be characters' is shown.,The system accepts spaces only / may block the account.,High,High,Open,https://drive.google.com/file/d/1al-epcPANXI2gEYSWgxBIQBRzMMfOyf6/view?usp=drive_link
+BUG-107,TC_GEN_Edit Profile_027,Edit Profile,Verify update the email to one already used by another account,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'email already registered' (clear) is shown.,An unclear/generic error message is shown.,High,High,Open,https://drive.google.com/file/d/1RP39odyJ3O4XWqVwLLC4h50Jjrv5BcCf/view?usp=drive_link
+BUG-113,TC_GEN_Edit Profile_036,Edit Profile,Verify update the mobile to one already used by another account,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'enter a valid mobile' is shown.,The system accepts an already-used number.,High,High,Open,https://drive.google.com/file/d/1VcRF9F6vOeV3Z0MTK01z3oasVjgLWrEm/view?usp=drive_link
+BUG-114,TC_GEN_Edit Profile_037,Edit Profile,Verify update the mobile with a non-Egyptian number,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'ادخل رقم هاتف صحيح' is shown.,The data is updated successfully.,High,High,Open,https://drive.google.com/file/d/1P5piYBkykWxGq9azLSoaZW8xof510Ddr/view?usp=drive_link
+BUG-119,TC_GEN_Edit Profile_047,Edit Profile,Verify data cannot be changed more than once within 14 days,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",The data cannot be changed again within 14 days.,The data can be changed multiple times.,High,High,Open,—
+BUG-120,TC_GEN_Edit Profile_051,Edit Profile,Validate rapidly tap (حذف الحساب) multiple times,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap Delete-account 10+ times quickly.",Only one request is processed; extra taps are ignored.,The system does not handle the rapid clicks.,High,High,Open,—
+BUG-123,TC_GEN_Change Password_008,Change Password,Verify current password must differ from the new password,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",An error is shown; the change is blocked.,The change succeeds even though new == current.,High,High,Open,—
+BUG-128,TC_GEN_Forgot Password_002,Forgot Password,Verify enter a valid email on the recovery page (send reset),"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter a valid registered email and submit.",A reset link/code is sent to the email.,No message/email is received.,High,High,Open,—
+BUG-129,TC_GEN_Forgot Password_003,Forgot Password,Verify receive the OTP / verification code by email,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (نسيت كلمة المرور).
+ 4. Enter a valid email and open the verification page.",The code is sent to the email address.,No code is received.,High,High,Open,—
+BUG-069,TC_GEN_Login_008,Login,Verify login with an invalid email and an invalid password (format),"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",An 'invalid email/password' message is shown.,App throws 'null check operator used on a null value'.,Medium,Low,Open,https://drive.google.com/file/d/1-ubnzAxx8C1K-lGRCLTPsafjUj28aVXS/view?usp=drive_link
+BUG-070,TC_GEN_Login_010,Login,Verify login with a valid email/password for an UNVERIFIED account,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",A 'check your email to verify the account' message is shown.,The user is taken straight to the Home page without verification.,Medium,High,Open,https://drive.google.com/file/d/1_BLCtheUUos8IjIeN-jXYwemLp92o91I/view?usp=drive_link
+BUG-071,TC_GEN_Login_011,Login,Verify login with empty email and empty password,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",Email and password are required' messages are shown.,A generic 'validation error' is shown instead of field messages.,Medium,High,Open,https://drive.google.com/file/d/1ctgHrgU8GT5mXnft2RsvaP5u2IREduC8/view?usp=drive_link
+BUG-072,TC_GEN_Login_015,Login,Verify email case-insensitivity on login,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.",Login fails if case differs from the registered email (or is treated case-insensitively consistently).,Login succeeds despite the different case.,Medium,Medium,Open,—
+BUG-073,TC_GEN_Login_016,Login,Verify the user cannot navigate back to Login after a successful login,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Log in, then press the device Back button.",The user cannot go back to the Login screen.,The user can return to the Login screen.,Medium,High,Open,—
+BUG-074,TC_GEN_Social Login_001,Social Login,Verify the Google icon is clickable,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Google icon.",The Google icon is clickable.,The icon is not clickable.,Medium,High,Open,https://drive.google.com/file/d/1-BgKVKEkv8S4TBGXwzXa7fktXJiezjRM/view?usp=drive_link
+BUG-075,TC_GEN_Social Login_002,Social Login,Verify the Google account-chooser dialog appears after tapping,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Google icon.",The account-chooser dialog is shown.,Nothing happens; the icon is not clickable.,Medium,High,Open,https://drive.google.com/file/d/19kGTmAPAtOAd4olwsJRqsYy0vKGAPQRi/view?usp=drive_link
+BUG-076,TC_GEN_Social Login_003,Social Login,Verify login via the Google icon completes,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Google icon and pick an account.",Login via Google succeeds.,The icon is not clickable; login cannot start.,Medium,High,Open,https://drive.google.com/file/d/1ibcEp2vX0k8bI5L3b8BunS0a_UiSh9UV/view?usp=drive_link
+BUG-077,TC_GEN_Social Login_004,Social Login,Verify the Apple icon is clickable,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Apple icon.",The Apple icon is clickable.,The icon is not clickable.,Medium,High,Open,https://drive.google.com/file/d/1OuG4DjW7FakhWK3dkM9Yn5LxLOXD1KM1/view?usp=drive_link
+BUG-078,TC_GEN_Social Login_005,Social Login,Verify the Apple account-chooser dialog appears after tapping,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Apple icon.",The account-chooser dialog is shown.,Nothing happens; the icon is not clickable.,Medium,High,Open,https://drive.google.com/file/d/1RzAxT7LKPi8oDpRO3oORCmEz40EeZ31v/view?usp=drive_link
+BUG-079,TC_GEN_Social Login_006,Social Login,Verify login via the Apple icon completes,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Apple icon.",Login via Apple succeeds.,The icon is not clickable; login cannot start.,Medium,High,Open,https://drive.google.com/file/d/1lEnx1-9bvC5ZOIL_XHldOU125_B0uEen/view?usp=drive_link
+BUG-080,TC_GEN_Social Login_007,Social Login,Verify the Facebook icon is clickable,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Facebook icon.",The Facebook icon is clickable.,The Facebook icon does not exist on the screen.,Medium,High,Open,https://drive.google.com/file/d/1HfLf6Yx2Xb3QCOBUcEpabYKTrnBxClLS/view?usp=drive_link
+BUG-081,TC_GEN_Social Login_008,Social Login,Verify login via the Facebook icon completes,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap the Facebook icon.",Login via Facebook succeeds.,The Facebook icon does not exist; login cannot start.,Medium,High,Open,https://drive.google.com/file/d/1ZuyYSHBm3OouGWns9i_MG8d1yHJFO8uH/view?usp=drive_link
+BUG-082,TC_GEN_Register_008,Register,Verify register with special characters in the name,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",An error is shown; the account is not created.,The account is created successfully (special chars accepted).,Medium,High,Open,https://drive.google.com/file/d/1ygwI9eQuoPoZcNcCGN_8ej9iVQjX1W5B/view?usp=drive_link
+BUG-083,TC_GEN_Register_009,Register,Verify register with numbers in the name,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",An error is shown; the account is not created.,The account is created successfully (numbers accepted).,Medium,Medium,Open,https://drive.google.com/file/d/1ylHNTwYkQt8ccEGUx7uRtdf_bSfyc3EZ/view?usp=drive_link
+BUG-088,TC_GEN_Register_016,Register,Verify register with the phone field empty,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",An error 'هذا الحقل مطلوب' is shown.,Error 'ادخل رقم هاتف صحيح' is shown (wrong message).,Medium,Medium,Open,https://drive.google.com/file/d/1SQbKJU4uaJa277-wiRPlkf0tKkj_KkJT/view?usp=sharing
+BUG-090,TC_GEN_Register_020,Register,Verify register with the email field empty,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",An error 'هذا الحقل مطلوب' is shown.,Error 'من فضلك ادخل بريد الكتروني صحيح' is shown (wrong message).,Medium,Medium,Open,https://drive.google.com/file/d/1SYUdw48yMuoZGyd4_iGcVwhDO6HddxKp/view?usp=sharing
+BUG-091,TC_GEN_Register_022,Register,Verify register with a password shorter than 6 characters,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",An error 'علي الاقل ادخل 6 حروف' is shown.,Error 'هذا الحقل مطلوب' is shown (wrong message).,Medium,Medium,Open,https://drive.google.com/file/d/1SZwryFll6HH-ivvfT6lt71FjmCegp_J3/view?usp=sharing
+BUG-102,TC_GEN_Edit Profile_021,Edit Profile,Verify update the name with a leading space,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'يجب الا يحتوى الحقل على رموز' is shown; not updated.,The data is updated with 'تم تغير البيانات بنجاح'.,Medium,High,Open,https://drive.google.com/file/d/1A_eOrxN4BtVC6GDnwxVVSfXJyRYJt_DY/view?usp=drive_link
+BUG-108,TC_GEN_Edit Profile_030,Edit Profile,Verify update the email with a 1-char TLD (name@domain.c),"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'enter a valid email' is shown.,An unclear error message is shown.,Medium,Medium,Open,https://drive.google.com/file/d/1mV_seGF973k1R_SsstOwdMKgufaJgMFL/view?usp=drive_link
+BUG-109,TC_GEN_Edit Profile_031,Edit Profile,Verify update the email ending with a trailing hyphen (<test-account-email>-),"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'enter a valid email' is shown.,An unclear error message is shown.,Medium,High,Open,https://drive.google.com/file/d/1l375aQ69zhlfrgA98azVK1PlXVRu5GLk/view?usp=drive_link
+BUG-110,TC_GEN_Edit Profile_032,Edit Profile,Verify update the email with a short TLD,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'من فضلك ادخل بريد الكترونى صحيح' is shown.,The data is updated with 'تم تغير البيانات بنجاح'.,Medium,High,Open,https://drive.google.com/file/d/1OcRy0EKcCK_DzNpckzQS7JMzs2tw3aYy/view?usp=drive_link
+BUG-111,TC_GEN_Edit Profile_033,Edit Profile,Verify update the email to an unregistered address,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'البريد الإلكتروني غير مسجل' is shown.,The data is updated successfully.,Medium,Low,Open,https://drive.google.com/file/d/1BDPjvm7HIERICUCnD0EeFXa54Wwjmms0/view?usp=drive_link
+BUG-116,TC_GEN_Edit Profile_042,Edit Profile,Verify upload an unsupported image type (.GIF),"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap the change-photo icon and pick a .gif.",An error 'Unsupported file type' is shown.,The .gif is uploaded successfully (not rejected).,Medium,High,Open,—
+BUG-118,TC_GEN_Edit Profile_046,Edit Profile,Verify the Delete key behaviour vs Backspace in fields,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",Both Delete and Backspace remove characters.,The Delete key does not remove characters (only Backspace works).,Medium,Medium,Open,—
+BUG-127,TC_GEN_Logout_008,Logout,Validate log out with the network off (before request),"1. Disable the network.
+ 1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تسجيل الخروج).",A 'turn on the internet' error is shown.,The user is moved to the Login screen anyway.,Medium,Medium,Open,https://drive.google.com/file/d/1R80BlXpMmFZejMYGlzt5CNg2akMqkN3W/view?usp=drive_link
+BUG-085,TC_GEN_Register_011,Register,Verify register with a name longer than allowed (18+ chars),"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",An error 'the name entered is invalid' is shown.,The account is created and the full name is not shown.,Low,Medium,Open,https://drive.google.com/file/d/1hpLzdpAIp0mKV-i1c4t8zEH4NOpGAqg5/view?usp=sharing
+BUG-089,TC_GEN_Register_018,Register,Verify register with Arabic digits in the phone number,"1. Open the Genie (جني) app.
+ 2. Go to the Login screen.
+ 3. Tap (إنشاء حساب جديد).",Arabic digits are accepted (or clearly handled) and the account is created.,Arabic digits are rejected with 'ادخل رقم هاتف صحيح'.,Low,Medium,Open,—
+BUG-093,TC_GEN_Edit Profile_005,Edit Profile,Verify copy/paste works in the email field,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",The pasted email is accepted.,Copy/paste does not work in the email field.,Low,Low,Open,https://drive.google.com/file/d/1e2LqKaDY-YwTrHXVoN8ajp-aadsko3hB/view?usp=drive_link
+BUG-094,TC_GEN_Edit Profile_009,Edit Profile,Verify edit the existing profile picture,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Tap to edit the picture.",The picture can be edited successfully.,The picture cannot be edited.,Low,Medium,Open,https://drive.google.com/file/d/1X96ZZ_icC0OITb0SCLZPj9T_uaE1FXg7/view?usp=drive_link
+BUG-099,TC_GEN_Edit Profile_018,Edit Profile,Verify update the name with numbers,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'name must be characters' is shown.,The system accepts the number.,Low,Medium,Open,https://drive.google.com/file/d/1cIL0FvovkRR3n8y2DIqDtwp5s2QB3ZGV/view?usp=drive_link
+BUG-100,TC_GEN_Edit Profile_019,Edit Profile,Verify update the name with special characters,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'name must be characters' is shown.,The system accepts the special characters.,Low,Medium,Open,https://drive.google.com/file/d/1n_tPvrJ1a7B4BWdQcHVqnrgxIOeJL0j2/view?usp=drive_link
+BUG-103,TC_GEN_Edit Profile_022,Edit Profile,Verify update the name with boundary lengths (3 / 40 / 100 chars),"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",3 chars OK; 40 OK; 100 rejected with 'name must be 40 digits at most'.,Long names are accepted but not fully displayed.,Low,Medium,Open,https://drive.google.com/file/d/1wUaXr2IzWa7eDmSoTnVJn-1SOkRWAvQr/view?usp=drive_link
+BUG-104,TC_GEN_Edit Profile_024,Edit Profile,Verify update the name with the same existing value,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",The system handles an unchanged value gracefully.,The system accepts the same value as a new change.,Low,Low,Open,—
+BUG-105,TC_GEN_Edit Profile_025,Edit Profile,Verify update the email with an IP-style domain (name@10.10.10.10),"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",An error 'enter a valid email' is shown.,The system accepts it as a valid email.,Low,Medium,Open,https://drive.google.com/file/d/1tKR6VxhgP7SzAgahnMhHRtKYe-0YZ6bE/view?usp=drive_link
+BUG-106,TC_GEN_Edit Profile_026,Edit Profile,Verify update the email with the same existing value,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",The system handles an unchanged value gracefully.,The system accepts the same value as a new change.,Low,Low,Open,https://drive.google.com/file/d/1hxYfmxIA2Jwl2FHHTHwtfjHTBS_gRQxe/view?usp=drive_link
+BUG-112,TC_GEN_Edit Profile_035,Edit Profile,Verify update the mobile with the same existing value,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",The system handles an unchanged value gracefully.,The system accepts the same value as a new change.,Low,Low,Open,https://drive.google.com/file/d/1szI7CeHlfUngCCHnSnHn_mgO-Eh24Inc/view?usp=drive_link
+BUG-115,TC_GEN_Edit Profile_040,Edit Profile,Verify wrong validation message for empty/space mobile,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).",Message 'هذا الحقل مطلوب' / 'يجب الا يحتوى الحقل على رموز' is shown.,Message 'ادخل رقم هاتف صحيح' is shown (wrong message).,Low,Low,Open,https://drive.google.com/file/d/1s0dAuw1XCcLJLm2UvlRe2BAJ1Lq6MPLn/view?usp=drive_link
+BUG-117,TC_GEN_Edit Profile_043,Edit Profile,Verify cancel changing the picture without selecting a new one,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Start changing the picture, then cancel.",The current picture remains unchanged.,The picture is deleted instead.,Low,High,Open,https://drive.google.com/file/d/1afCarxAMRDl6XfVFKFQ6pKm6-SzV2sMH/view?usp=drive_link
+BUG-121,TC_GEN_Edit Profile_055,Edit Profile,Validate turn off the network AFTER an image-edit request,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تعديل البيانات).
+ 4. Pick a picture, tap save, then disable the network before the response.",A clear error 'الاتصال بالانترنت غير متوفر' is shown.,An unclear error message is shown.,Low,Low,Open,https://drive.google.com/file/d/1fThCagB4WrtZoJLWGKFXfNW_hUFDFgrA/view?usp=drive_link
+BUG-122,TC_GEN_Change Password_007,Change Password,Verify enter an incorrect current password,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",An error 'current password is not correct' is shown.,A generic 'validation error' is shown.,Low,Medium,Open,https://drive.google.com/file/d/1XTB9gjbV_LDZCHC-NiWWhe-c0n-4nfqz/view?usp=drive_link
+BUG-124,TC_GEN_Change Password_009,Change Password,Verify new password with boundary lengths (2 / 100 chars),"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",2 chars rejected ('at least 6'); over-long rejected.,The system accepts an invalid (too-long) value.,Low,Low,Open,—
+BUG-125,TC_GEN_Change Password_010,Change Password,Verify new password in Arabic letters,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).",The input is accepted/handled per the rule.,The system accepts English only (Arabic rejected unexpectedly).,Low,Low,Open,https://drive.google.com/file/d/1w9bQrgYZ5FoqiNqTWzqtYZu6VDrvYcqH/view?usp=drive_link
+BUG-126,TC_GEN_Change Password_015,Change Password,Verify save without filling any field,"1. Open the app and log in.
+ 2. Go to (حسابي).
+ 3. Tap (تغيير كلمة المرور).","Errors for current, new and confirm password are shown.",The confirm-password field shows no 'required' message.,Low,Low,Open,https://drive.google.com/file/d/1Z0n7z6Br_eZBD1vSicXW5spyX3n3ezMu/view?usp=drive_link

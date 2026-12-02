@@ -1,0 +1,2 @@
+Bug ID,Test Case ID,Type,Bug Title,Steps to Reproduce,Expected Result,Actual Result,Severity,Priority,Status,Attachment
+BUG-206,TC_PERF_014,App,Behaviour on slow network,Run Behaviour on slow network on Home images (Throttled 3G); measure Graceful loading.,"Placeholders, no crash",Slow image load (see bug),Medium,Medium,Open,—

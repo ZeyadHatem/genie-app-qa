@@ -1,0 +1,565 @@
+Test Case ID,Requirement ID,Feature,Test Type,Title of Test Scenario,Description,Pre-condition,Test Steps,Test Data,Environment,Expected Result,Actual Result,Status,TC Priority,Created By,Attachment,Bug ID
+TC_GEN_Sign In_001,RQ1,Sign In,Positive Functional,Verify sign in with a valid username and password,A registered user can authenticate and receive a 200 response.,User is registered.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.","username: <test-account-email>
+ password: *****","Device: Samsung M12 (6.5"")
+ OS: Android 11
+ Network: Wi-Fi 
+ Emulator blue stacks
+ DESKTOP-07RJS3F 
+ Windows 11 Pro
+ Ram:16.0 GB """"""",200 OK — login successful.,200 OK — login successful.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign In_002,RQ1,Sign In,Positive Functional,Verify a token is returned after a successful sign in,A JWT token is present in the response body on success.,User is registered.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 OK with an authentication token.,200 OK with a token returned.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign In_003,RQ1,Sign In,Positive Functional,Verify sign in with an email that is not registered,A non-existent email cannot authenticate.,Email is not in the database.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — username or password incorrect.,400 — username or password incorrect.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign In_004,RQ1,Sign In,Positive Functional,Verify sign in with a password that does not exist for the account,A wrong (non-matching) password is rejected.,User is registered.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — invalid password.,400 — invalid password.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign In_005,RQ1,Sign In,Negative Functional,Verify the username is treated case-insensitively,Uppercase/lowercase email resolves to the same account.,User is registered.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 OK — login successful.,200 OK — login successful.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign In_006,RQ1,Sign In,Negative Functional,Verify sign in with a correct username and an incorrect password,Wrong password is rejected with 401.,User is registered.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,401 Unauthorized — username or password incorrect.,401 Unauthorized.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign In_007,RQ1,Sign In,Negative Functional,Verify sign in with an incorrect username and a correct password,Unknown username is rejected with 401.,User is on the sign-in request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,401 Unauthorized — username or password incorrect.,401 Unauthorized.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign In_008,RQ1,Sign In,Negative Functional,Verify sign in with an incorrect username and an incorrect password,Both fields invalid are rejected with 401.,User is on the sign-in request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,401 Unauthorized — username or password incorrect.,401 Unauthorized.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign In_009,RQ1,Sign In,Negative Functional,Verify sign in with an invalid email format in the username,A malformed email is rejected.,User is on the sign-in request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — username or password incorrect.,400 — username or password incorrect.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign In_010,RQ1,Sign In,Negative Functional,Verify sign in with an empty username field,Required validation when username is empty.,User is on the sign-in request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — username is required.,400 — username is required.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign In_011,RQ1,Sign In,Negative Functional,Verify sign in with an empty password field,Required validation when password is empty.,User is on the sign-in request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — password is required.,400 — password is required.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign In_012,RQ1,Sign In,Negative Functional,Verify sign in with spaces only in the username,Spaces-only username is rejected.,User is on the sign-in request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — username or password incorrect.,400 — username or password incorrect.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign In_013,RQ1,Sign In,Negative Functional,Verify sign in with a password shorter than the minimum length,A too-short password should be rejected.,User is registered.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — password must be at least 6 characters.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/13RhqvRSlgojCgY-mK4S85xa9TMU9v5c5/view?usp=drive_link,BUG-130
+TC_GEN_Sign In_014,RQ1,Sign In,Positive Non-Functional,Validate sign in with valid credentials on a 3G network,Login still completes on a slow connection.,Network throttled to 3G.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,Request completes (possibly slower) or times out gracefully.,200 OK — login successful and fast.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign In_015,RQ1,Sign In,Negative Non-Functional,Validate sign in with valid credentials while the internet is off,A clear network error is returned when offline.,Network is disabled.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,A clear 'no internet connection' error.,Could not send the request — getaddrinfo ENOTFOUND.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign Up_001,RQ2,Sign Up,Positive Functional,Verify sign up with all valid data,A new account is created with valid inputs.,Email is not already registered.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — account created successfully.,200 — account created successfully.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign Up_002,RQ2,Sign Up,Positive Functional,Verify sign up with a device_token provided,Registration succeeds when a device token is supplied.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — user registered with the device token.,200 — user registered.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign Up_003,RQ2,Sign Up,Positive Functional,Verify sign up with the name containing a space in the middle,A normal two-word name is accepted.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — account created.,200 — account created.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign Up_004,RQ2,Sign Up,Positive Functional,Verify sign up with an Arabic name,Arabic names are accepted.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — account created.,200 — account created.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign Up_005,RQ2,Sign Up,Positive Functional,Verify sign up is served over HTTPS only,The endpoint accepts HTTPS (not plain HTTP).,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,The API accepts HTTPS and rejects HTTP.,200 — account created over HTTPS.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign Up_006,RQ2,Sign Up,Positive Functional,Verify sign up with a phone number in international format,A valid international number is accepted.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — account created.,200 — account created.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign Up_007,RQ2,Sign Up,Positive Functional,Verify sign up with city_id = 1 (Badr),A valid city id is accepted.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — account created.,200 — account created.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign Up_008,RQ2,Sign Up,Positive Functional,Verify sign up with city_id = 2 (El Shorouk),The second valid city id is accepted.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — account created.,200 — account created.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign Up_009,RQ2,Sign Up,Positive Functional,Verify sign up with a numeric name,A numbers-only name should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1Sacok8K99ss59bBeqzFakiW_IrJJGuM1/view?usp=drive_link,BUG-131
+TC_GEN_Sign Up_010,RQ2,Sign Up,Positive Functional,Verify sign up with a 3-character name that includes a space,A name like 'H H' should be handled/validated.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,500 / validation error.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,,BUG-132
+TC_GEN_Sign Up_011,RQ2,Sign Up,Positive Functional,Verify the phone field rejects embedded spaces,A phone containing a space should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1liNb5m4ajM1lk51qZNMHc8V7FAwisurQ/view?usp=drive_link,BUG-133
+TC_GEN_Sign Up_012,RQ2,Sign Up,Positive Functional,Verify the phone field rejects an email value,An email entered as phone should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1H2uik_xrBf-WLq0AEsZOSdbmhgPcWDqU/view?usp=drive_link,BUG-134
+TC_GEN_Sign Up_013,RQ2,Sign Up,Positive Functional,Verify sign up with a 13-digit phone number,An over-length phone should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1q2j_4Yj3Ri_fxglcICPiNV__MZBpRmkC/view?usp=drive_link,BUG-135
+TC_GEN_Sign Up_014,RQ2,Sign Up,Positive Functional,Verify sign up with a space in the middle of the email,An email with an internal space is rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — invalid email.,400 — invalid email.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign Up_015,RQ2,Sign Up,Positive Functional,Verify sign up with an IP-literal email domain (name@10.10.10.10),An IP-literal email should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1WQsNg6bjqX0Skj5R3sulXg2e-LPBr6MZ/view?usp=drive_link,BUG-136
+TC_GEN_Sign Up_016,RQ2,Sign Up,Positive Functional,"Verify sign up with a quoted local-part email (""name""@domain.com)",A quoted local-part email should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1sxYKL7lzNv-U3sNLWECbvB_cE38o-41x/view?usp=drive_link,BUG-137
+TC_GEN_Sign Up_017,RQ2,Sign Up,Positive Functional,Verify sign up with a 2-character password,A too-short password should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1ga7gqew-by-gaqbUJ1qdXOTvBSV1IAFE/view?usp=drive_link,BUG-138
+TC_GEN_Sign Up_018,RQ2,Sign Up,Positive Functional,Verify sign up with a 100-character password,An over-length password should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1q_AAOOSEKzdei8XCngu-AaS_yCZKU5KT/view?usp=drive_link,BUG-139
+TC_GEN_Sign Up_019,RQ2,Sign Up,Positive Functional,Verify sign up with a city_id other than 1 or 2,An out-of-range city id should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — invalid city_id.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1x7M90wCYoTEOVgEZoufFRvChvAiGNmPU/view?usp=drive_link,BUG-140
+TC_GEN_Sign Up_020,RQ2,Sign Up,Negative Functional,Verify sign up when the name is case-insensitive,Mixed-case names are accepted.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — account created.,200 — account created.,Pass,Low,Zeyad Hatem,—,—
+TC_GEN_Sign Up_021,RQ2,Sign Up,Negative Functional,Verify sign up with a password of numbers only,A numeric password (≥6) is accepted.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — account created.,200 — account created.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Sign Up_022,RQ2,Sign Up,Negative Functional,Verify sign up with a password of special characters only,A symbols-only password is accepted.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — account created.,200 — account created.,Pass,Low,Zeyad Hatem,—,—
+TC_GEN_Sign Up_023,RQ2,Sign Up,Negative Functional,Verify sign up with the name field empty,Required validation for an empty name.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign Up_024,RQ2,Sign Up,Negative Functional,Verify sign up with special characters in the name,A special-character name should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/18pr2pgoJQh8zuyDcJEGf5RURq-wdqxeb/view?usp=drive_link,BUG-141
+TC_GEN_Sign Up_025,RQ2,Sign Up,Negative Functional,Verify sign up with multiple blank spaces as the name,A spaces-only name should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1Aw2NdQD2xA9VvjJoE0GKGuvfj-ACaTDo/view?usp=drive_link,BUG-142
+TC_GEN_Sign Up_026,RQ2,Sign Up,Negative Functional,Verify sign up with a name shorter than 3 characters,A name under the minimum length should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — full name must be at least 3 characters.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1nojkz_kyD_t8IytjyAza1Tgq79qvywYE/view?usp=drive_link,BUG-143
+TC_GEN_Sign Up_027,RQ2,Sign Up,Negative Functional,Verify sign up with leading/trailing spaces in the name,Surrounding spaces should be trimmed.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — spaces trimmed and account created.,200 — spaces are not trimmed.,Fail,Low,Zeyad Hatem,,BUG-144
+TC_GEN_Sign Up_028,RQ2,Sign Up,Negative Functional,Verify sign up with the phone field empty,Required validation for an empty phone.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,High,Zeyad Hatem,,—
+TC_GEN_Sign Up_029,RQ2,Sign Up,Negative Functional,Verify sign up with multiple blank spaces as the phone,A spaces-only phone should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/10nyRSEdYb-chDSKqHv1OJaoVvx9fNPCs/view?usp=drive_link,BUG-145
+TC_GEN_Sign Up_030,RQ2,Sign Up,Negative Functional,Verify sign up with special characters in the phone,A symbols phone should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1LHW2OSu7d6LdABgkrWo6Y2DvMcZSSJ18/view?usp=drive_link,BUG-146
+TC_GEN_Sign Up_031,RQ2,Sign Up,Negative Functional,Verify sign up with Arabic letters in the phone,Arabic characters in the phone should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — invalid phone number.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1eOWDIQ0XO_FUd2Ek72ejSr7ZvJ66wxH8/view?usp=drive_link,BUG-147
+TC_GEN_Sign Up_032,RQ2,Sign Up,Negative Functional,Verify sign up with a phone that already exists,A duplicate phone should be rejected.,Phone already registered.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 — phone already exists.,200 OK — account created with a duplicate phone.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1_rMMh_bJFRQ2Zz-b1vKpcZt3VO-VaSWT/view?usp=drive_link,BUG-148
+TC_GEN_Sign Up_033,RQ2,Sign Up,Negative Functional,Verify sign up with a phone shorter than 11 digits,An under-length phone should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — phone must equal 11 digits.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/15r4VBBB0pzT8mMVxMtJOS3_DUUXUwwye/view?usp=drive_link,BUG-149
+TC_GEN_Sign Up_034,RQ2,Sign Up,Negative Functional,Verify sign up with a phone longer than 11 digits,An over-length phone should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — phone must equal 11 digits.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1bRWClS1fB-UAzgLW59Ebumi20RSieodq/view?usp=drive_link,BUG-150
+TC_GEN_Sign Up_035,RQ2,Sign Up,Negative Functional,Verify sign up with an invalid email format,A malformed email is rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign Up_036,RQ2,Sign Up,Negative Functional,Verify sign up with the email field empty,Required validation for an empty email.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign Up_037,RQ2,Sign Up,Negative Functional,Verify sign up with an already-registered email,A duplicate email is rejected.,Email already registered.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 — email already exists.,422 — email already exists.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign Up_038,RQ2,Sign Up,Negative Functional,Verify sign up trims leading/trailing spaces in the email,Surrounding spaces in the email should be trimmed.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,200 — spaces trimmed and account created.,422 — spaces are not trimmed.,Fail,Medium,Zeyad Hatem,,BUG-151
+TC_GEN_Sign Up_039,RQ2,Sign Up,Negative Functional,Verify sign up with the password field empty,Required validation for an empty password.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign Up_040,RQ2,Sign Up,Negative Functional,Verify sign up with a password shorter than the minimum length,A password under 6 chars should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — password must be at least 6 characters.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1sbsBipirPorqDtpd4hv8wn5QIKmtNcSr/view?usp=drive_link,BUG-152
+TC_GEN_Sign Up_041,RQ2,Sign Up,Negative Functional,Verify sign up with spaces only in the password,A spaces-only password should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,400 — invalid password.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1AOfxIZDv6ocBf8faqsaAh60_jUAmXjVG/view?usp=drive_link,BUG-153
+TC_GEN_Sign Up_042,RQ2,Sign Up,Negative Functional,Verify the password complexity rule rejects a weak password,A weak password should be rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,Validation error for a weak password.,200 OK — request accepted.,Fail,High,Zeyad Hatem,,BUG-154
+TC_GEN_Sign Up_043,RQ2,Sign Up,Negative Functional,Verify sign up with the city_id field empty,Required validation for an empty city.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Sign Up_044,RQ2,Sign Up,Negative Functional,Verify sign up with an invalid device_token,A bad device token is rejected.,User is on the sign-up request.,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",,,401 Unauthorized / validation error.,401 Unauthorized.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Get User Profile_001,RQ19,Get User Profile,Positive Functional,Verify get user profile with a valid token,Returns the profile that matches the token.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,200 OK — profile returned.,200 OK — profile returned.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Get User Profile_002,RQ19,Get User Profile,Positive Functional,Verify get user profile uses the correct GET method,The endpoint responds to GET.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,200 OK.,200 OK.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Get User Profile_003,RQ19,Get User Profile,Positive Functional,Verify get user profile with no authorization token,A missing token is rejected.,No token provided.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 Unauthorized.,403 Forbidden — token not found.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Get User Profile_004,RQ19,Get User Profile,Positive Functional,Verify get user profile with a token missing part of its value,A truncated token is rejected.,Token is truncated.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 Unauthorized.,401 Unauthorized.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Get User Profile_005,RQ19,Get User Profile,Positive Functional,Verify get user profile with an expired token,An expired token must be rejected.,Token is expired.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 Unauthorized.,200 OK — expired token accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1T012ammI1_RtRRYIL3lStPqEDtwkJHc6/view?usp=drive_link,BUG-155
+TC_GEN_Get User Profile_006,RQ19,Get User Profile,Positive Functional,Verify get user profile with a malformed token,A syntactically invalid token is rejected.,Token is malformed.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 Unauthorized.,401 Unauthorized.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Get User Profile_007,RQ19,Get User Profile,Positive Functional,Verify get user profile rejects access to another user's profile,A user cannot read another user's profile.,User A has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,403 — access denied.,403 — access denied.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Get User Profile_008,RQ19,Get User Profile,Negative Functional,Verify get user profile with an invalid token,A wrong token is rejected.,User has an invalid token.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 Unauthorized.,401 Unauthorized.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Get User Profile_009,RQ19,Get User Profile,Negative Functional,Verify get user profile with an empty token,An empty token is rejected.,Token is empty.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,403 — token not found.,403 — token not found.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Get User Profile_010,RQ19,Get User Profile,Negative Functional,Verify get user profile with an invalid URL,A wrong endpoint should not return profile data.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,An error response.,200 OK — data returned from the wrong endpoint.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1cbLXOpbvyZoOHsuoGRg0r8mtdatcRQa6/view?usp=drive_link,BUG-156
+TC_GEN_Get User Profile_011,RQ19,Get User Profile,Negative Functional,Verify the token is invalidated after the profile data is updated,An old token should stop working once the profile changes.,User updated their data.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 Unauthorized (old token invalidated).,200 OK — old token still valid after the update.,Fail,High,Zeyad Hatem,—,BUG-157
+TC_GEN_Get User Profile_012,RQ19,Get User Profile,Negative Non-Functional,Validate verify get user profile rejects an incorrect HTTP method,POST/PUT/DELETE are not allowed.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Get User Profile_013,RQ19,Get User Profile,Negative Non-Functional,Validate get user profile is not served over HTTP,HTTP (non-TLS) should be redirected or blocked.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,301 redirect to HTTPS or 403 — HTTP blocked.,200 OK — full profile returned over HTTP (security risk).,Fail,High,Zeyad Hatem,,BUG-158
+TC_GEN_Update User Profile_001,RQ20,Update User Profile,Positive Functional,Verify update profile with a valid name,A valid name update succeeds.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,202 Accepted.,202 Accepted.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_002,RQ20,Update User Profile,Positive Functional,Verify update profile with the same name,Re-sending the same name is handled.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,202 Accepted.,202 Accepted.,Pass,Low,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_003,RQ20,Update User Profile,Positive Functional,Verify update profile with a numeric name,A numbers-only name should be rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1ROOVr1ZDKUMd-tLfIyo3XpgCoIsrCVA9/view?usp=drive_link,BUG-159
+TC_GEN_Update User Profile_004,RQ20,Update User Profile,Positive Functional,Verify update profile with an Arabic name,Arabic names are accepted.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,200 OK.,200 OK.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_005,RQ20,Update User Profile,Positive Functional,Verify update profile with a valid email,A valid email update succeeds.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,200 OK.,200 OK.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_006,RQ20,Update User Profile,Positive Functional,Verify update profile with an IP-literal email (name@10.10.10.10),An IP-literal email is handled consistently.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,200 OK (or a clear validation error).,422 Unprocessable Entity.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1K3qlLciytQT9HJCK-sbrOKLuKj3zo9D_/view?usp=drive_link,BUG-160
+TC_GEN_Update User Profile_007,RQ20,Update User Profile,Positive Functional,Verify update profile with a valid new mobile number,A valid mobile update succeeds.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,200 OK.,200 OK.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_008,RQ20,Update User Profile,Positive Functional,Verify update profile with a 13-digit mobile,An over-length mobile should be rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1hriHsS62Zvs8licC679xuytht-Eq2Kco/view?usp=drive_link,BUG-161
+TC_GEN_Update User Profile_009,RQ20,Update User Profile,Positive Functional,Verify update profile with letters and symbols in the mobile,A non-numeric mobile should be rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1ZrO9gtaklleSkFqKC5tlZCjbCDve41Lb/view?usp=drive_link,BUG-162
+TC_GEN_Update User Profile_010,RQ20,Update User Profile,Positive Functional,Verify uploading a profile image (small / large size),Image sizes upload successfully.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,202 Accepted.,202 Accepted.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_011,RQ20,Update User Profile,Positive Functional,Verify uploading a non-image file (pdf / word),Non-image files are rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,400 Bad Request.,400 Bad Request.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_012,RQ20,Update User Profile,Positive Functional,Verify update profile with a token for a different user,A user cannot update another user's profile.,"User A token, user B profile.","1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,403 — access denied.,403 — access denied.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_013,RQ20,Update User Profile,Positive Functional,Verify update profile with an expired token,An expired token must be rejected.,Token is expired.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 Unauthorized.,200 OK — expired token accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1kB1pg546a_XtKvk-ZiAqOnqhTtnBFcSU/view?usp=drive_link,BUG-163
+TC_GEN_Update User Profile_014,RQ20,Update User Profile,Positive Functional,Verify update profile with a missing required field,Missing fields are rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_015,RQ20,Update User Profile,Positive Functional,Verify update profile rejects an excessively long input,Over-long values are rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 — field exceeds maximum length.,422 — field exceeds maximum length.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_016,RQ20,Update User Profile,Negative Functional,Verify update profile name boundary lengths (3 / 40 / 100 chars),Min/max name lengths are validated.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,Reject the over-long value with a validation error.,200 OK — over-long name accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1AeiQoeL6X7O7lBSN4dgxOCpjv4enH5l1/view?usp=drive_link,BUG-164
+TC_GEN_Update User Profile_017,RQ20,Update User Profile,Negative Functional,Verify update profile with an empty name,Required validation for an empty name.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_018,RQ20,Update User Profile,Negative Functional,Verify update profile with special characters in the name,A special-character name should be rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/15UB2M8Ojo2fJyFJtE5myR9S7NGoce-fg/view?usp=drive_link,BUG-165
+TC_GEN_Update User Profile_019,RQ20,Update User Profile,Negative Functional,Verify update profile with multiple blank spaces as the name,A spaces-only name should be rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1GJZEaQOEpFzLm_a4onJ_wNUvcS75W1zi/view?usp=drive_link,BUG-166
+TC_GEN_Update User Profile_020,RQ20,Update User Profile,Negative Functional,Verify update profile with an email already used by another account,A duplicate email is rejected.,Email belongs to another account.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 — email already exists.,422 — email already exists.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_021,RQ20,Update User Profile,Negative Functional,Verify update profile with an empty email,Required validation for an empty email.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_022,RQ20,Update User Profile,Negative Functional,Verify update profile with an invalid email format,A malformed email is rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Profile_023,RQ20,Update User Profile,Negative Functional,Verify update profile with a leading/trailing space in the mobile,Surrounding spaces in mobile are handled.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,200 OK (spaces trimmed).,422 Unprocessable Entity.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1uaHxeXbu9fFFhunJNrHD589C3KRzXf0t/view?usp=drive_link,BUG-167
+TC_GEN_Update User Profile_024,RQ20,Update User Profile,Negative Functional,Verify update profile with multiple blank spaces as the mobile,A spaces-only mobile should be rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1VcbK6F7tUmf5T84qlI1wQNNSID9ZH9yV/view?usp=drive_link,BUG-168
+TC_GEN_Update User Profile_025,RQ20,Update User Profile,Negative Functional,Verify update profile with an empty mobile,Required validation for an empty mobile.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,Medium,Zeyad Hatem,,—
+TC_GEN_Update User Profile_026,RQ20,Update User Profile,Negative Functional,Verify uploading an empty picture value,An empty image should not silently save a default.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,Validation error.,202 — the system saves the last image by default.,Fail,Low,Zeyad Hatem,https://drive.google.com/file/d/1PP2yMcfe1OqGh-gjr3oDvEE73t2pnkMD/view?usp=drive_link,BUG-169
+TC_GEN_Update User Profile_027,RQ20,Update User Profile,Negative Functional,Verify update profile with an invalid endpoint,A wrong endpoint returns 404.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,404 Not Found.,404 Not Found.,Pass,Medium,Zeyad Hatem,,—
+TC_GEN_Update User Profile_028,RQ20,Update User Profile,Negative Non-Functional,Validate verify update profile rejects an invalid HTTP method,Only the intended method is allowed.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 / 405 — method not allowed.,200 OK — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1KgvmcM4FfvYdpCs8JurrL9Ope5Hun6Wh/view?usp=drive_link,BUG-170
+TC_GEN_Update User Password_001,RQ21,Update User Password,Positive Functional,Verify update password with a correct current and a valid new password,A valid password change succeeds.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,202 Accepted.,202 Accepted.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Update User Password_002,RQ21,Update User Password,Positive Functional,Verify update password with an Arabic new password,Arabic-character passwords are handled.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,202 Accepted.,202 Accepted.,Pass,Low,Zeyad Hatem,—,—
+TC_GEN_Update User Password_003,RQ21,Update User Password,Positive Functional,Verify login again with the new password succeeds,The new password works after the change.,Password was changed.,"1. Sign in and copy the returned token.
+ 2. Open (sign in).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,202 / login succeeds.,202 / login succeeds.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Update User Password_004,RQ21,Update User Password,Positive Functional,Verify update password rejects a new password equal to the old,The new password cannot equal the current one.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,400 — new password cannot equal the old one.,400 — handled.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Password_005,RQ21,Update User Password,Positive Functional,Verify update password with an expired token,An expired token must be rejected.,Token is expired.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 Unauthorized.,202 — expired token accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1UWoJ-YW8DkaCBEwThrE5mWJ-uGJeyzWJ/view?usp=drive_link,BUG-171
+TC_GEN_Update User Password_006,RQ21,Update User Password,Negative Functional,Verify update password with an empty current password,Required validation for the current password.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Password_007,RQ21,Update User Password,Negative Functional,Verify update password with a wrong current password,A wrong current password is rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 — current password is not correct.,422 — current password is not correct.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Password_008,RQ21,Update User Password,Negative Functional,Verify login with the old password fails after a change,The previous password stops working.,Password was changed.,"1. Sign in and copy the returned token.
+ 2. Open (sign in).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 / login rejected.,422 / login rejected.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Password_009,RQ21,Update User Password,Negative Functional,Verify new password boundary lengths (2 / 100 chars),Min/max new-password lengths are validated.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,200 OK — over/under-length accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1ZRCp0RaC4jG9abirggSI8F-lI27GoEnt/view?usp=drive_link,BUG-172
+TC_GEN_Update User Password_010,RQ21,Update User Password,Negative Functional,Verify update password with an empty new password,Required validation for the new password.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Password_011,RQ21,Update User Password,Negative Functional,Verify update password with multiple blank spaces,A spaces-only new password should be rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 / validation error.,202 — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1-N5pndmnVywQ-BNsvdxKtn1T60dC_rfa/view?usp=drive_link,BUG-173
+TC_GEN_Update User Password_012,RQ21,Update User Password,Negative Functional,Verify the password complexity rule rejects a weak new password,A weak new password should be rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 — weak password.,200 OK — weak password accepted.,Fail,High,Zeyad Hatem,—,BUG-174
+TC_GEN_Update User Password_013,RQ21,Update User Password,Negative Functional,Verify update password with an invalid token,A wrong token is rejected.,Token is invalid.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,401 Unauthorized.,401 Unauthorized.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Password_014,RQ21,Update User Password,Negative Functional,Verify update password with an empty token,An empty token is rejected.,Token is empty.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,403 — token not found.,403 — token not found.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User Password_015,RQ21,Update User Password,Negative Functional,Verify update password rejects an invalid method,Only the intended method is allowed.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,404 / method not allowed.,404 / method not allowed.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User City_001,RQ22,Update User City,Positive Functional,Verify update city with a valid id and token,A valid city update is reflected everywhere.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,202 Accepted and the city updates in the app.,202 Accepted but the city is not updated in the mobile app.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1yU7GuauBeCZEONkgAjjilhE8HeRksfLm/view?usp=drive_link,BUG-175
+TC_GEN_Update User City_002,RQ22,Update User City,Positive Functional,Verify update city with an integer where a string is expected,A wrong data type is validated.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,Validation error.,202 — request accepted.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1D9uWoDHaDiXS6izPpj7bOzGVk5BUUbvL/view?usp=drive_link,BUG-176
+TC_GEN_Update User City_003,RQ22,Update User City,Positive Functional,Verify update city with a missing required parameter,Missing city id is rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,422 Unprocessable Entity.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User City_004,RQ22,Update User City,Positive Functional,Verify update city with an out-of-range value,A city id outside the valid set is rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,202 — request accepted.,Fail,Medium,Zeyad Hatem,https://drive.google.com/file/d/1ydKQeqRjr1gjOxSlAW6TdYyihznDmuw_/view?usp=drive_link,BUG-177
+TC_GEN_Update User City_005,RQ22,Update User City,Positive Functional,Verify update city rejects a negative city id,A negative id is rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 — invalid city id.,422 — invalid city id.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User City_006,RQ22,Update User City,Negative Functional,Verify update city with an invalid token,A wrong token is rejected.,Token is invalid.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 / 401.,422.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User City_007,RQ22,Update User City,Negative Functional,Verify update city with an empty token,An empty token is rejected.,Token is empty.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,403 — token not found.,403 — token not found.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Update User City_008,RQ22,Update User City,Negative Functional,Verify update city with an invalid parameter format,A non-numeric city id is rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,422 Unprocessable Entity.,202 — city in the app is not linked with Postman.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1EH0qd0v5EhYeeTA5B_5bcvFwFPxCj0gd/view?usp=drive_link,BUG-178
+TC_GEN_Update User City_009,RQ22,Update User City,Negative Functional,Verify update city with an incorrect JSON body,A malformed JSON body is rejected.,User has a valid token.,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",,,400 Bad Request.,400 Bad Request.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Top Providers_001,RQ12,Top Providers,Positive Functional,Verify a GET request with valid default parameters,Returns the list of top providers.,User has a valid token.,"1. Open the (GET Top Providers) request.
+ 2. Keep default limit & page.
+ 3. Click Send.",,,200 OK — list of top-reviewed providers.,200 OK — list returned.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Top Providers_002,RQ12,Top Providers,Positive Functional,Verify the JSON response structure,The payload matches the expected schema.,User has a valid token.,"1. Open the (GET Top Providers) request.
+ 2. Click Send and inspect the body.",,,200 OK with a valid JSON structure.,200 OK — valid JSON.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Top Providers_003,RQ12,Top Providers,Positive Functional,Verify the limit parameter works,limit controls the number of returned items.,User has a valid token.,"1. Open the request.
+ 2. Change limit.
+ 3. Click Send.",,,200 OK — limited list returned.,200 OK.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Top Providers_004,RQ12,Top Providers,Positive Functional,Verify the page parameter works,page navigates result pages.,User has a valid token.,"1. Open the request.
+ 2. Change page.
+ 3. Click Send.",,,200 OK — requested page returned.,200 OK.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Top Providers_005,RQ12,Top Providers,Positive Functional,Verify integration between the API and the mobile app,The API list matches what the app shows.,User has a valid token.,1. Compare the API list with the app screen.,,,Data matches between API and app.,Data matches.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Top Providers_006,RQ12,Top Providers,Positive Functional,Verify a valid token is accepted,A valid token returns the list.,User has a valid token.,1. Add a valid bearer token and Send.,,,200 OK.,200 OK.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Top Providers_007,RQ12,Top Providers,Positive Functional,Verify a request with an extremely high limit (1000),A huge limit is capped or rejected.,User has a valid token.,1. Set limit=1000 and Send.,,,400 / capped result.,"200 OK — returns 10 items, page 1 (limit ignored).",Fail,High,Zeyad Hatem,https://drive.google.com/file/d/19tvWTtyf0yxBw0PL8T5EIqSfwaKGW5jL/view?usp=drive_link,BUG-179
+TC_GEN_Top Providers_008,RQ12,Top Providers,Positive Functional,Verify a misspelled query parameter (limt instead of limit),A misspelled parameter is rejected or ignored safely.,User has a valid token.,1. Use 'limt=2' and Send.,,,Error / default behaviour.,200 OK — request accepted.,Fail,High,Zeyad Hatem,,BUG-180
+TC_GEN_Top Providers_009,RQ12,Top Providers,Positive Functional,Verify the number of items returned matches the limit,The app honours the limit value.,User has a valid token.,1. Set a limit and compare the app list.,,,The app shows exactly 'limit' items.,The app shows unlimited reviews.,Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1-gJRtjADEQ1g9W9n1a2DNoIezIFnk_Uy/view?usp=drive_link,BUG-181
+TC_GEN_Top Providers_010,RQ12,Top Providers,Positive Functional,Verify page=2 returns the correct page,Paging returns the right slice.,User has a valid token.,1. Set page=2 and Send.,,,An empty/next-page response as expected.,"Returns page 1, limit 10.",Fail,High,Zeyad Hatem,https://drive.google.com/file/d/1FD7qebBvVcfiV2JtHTvSXKttFKPNyegq/view?usp=drive_link,BUG-182
+TC_GEN_Top Providers_011,RQ12,Top Providers,Negative Functional,Verify a request with an invalid page value,A bad page value is handled gracefully.,User has a valid token.,1. Set an invalid page and Send.,,,400 Bad Request.,500 Internal Server Error.,Fail,Medium,Zeyad Hatem,—,BUG-183
+TC_GEN_Top Providers_012,RQ12,Top Providers,Negative Functional,Verify a request with an invalid limit value,A bad limit value is handled gracefully.,User has a valid token.,1. Set an invalid limit and Send.,,,400 Bad Request.,500 Internal Server Error.,Fail,Medium,Zeyad Hatem,—,BUG-184
+TC_GEN_Top Providers_013,RQ12,Top Providers,Positive Non-Functional,Validate the response time is within limits,The endpoint responds promptly.,User has a valid token.,1. Send the request and check the response time.,,,Response within an acceptable time.,Responded quickly.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Top Providers_014,RQ12,Top Providers,Negative Non-Functional,Validate verify the request rejects an invalid HTTP method,POST/DELETE are not allowed.,User has a valid token.,1. Change the method and Send.,,,404 Not Found.,404 Not Found.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Top Providers_015,RQ12,Top Providers,Negative Non-Functional,Validate the response to an SQL-injection string in the URL,Injection attempts are rejected.,User has a valid token.,1. Append an SQL-injection string to the URL and Send.,,,400 Bad Request.,200 OK — list returned.,Fail,High,Zeyad Hatem,—,BUG-185
+TC_GEN_Top Providers_016,RQ12,Top Providers,Negative Non-Functional,Validate the response when changing HTTPS to HTTP,HTTP requests should be blocked or redirected.,User has a valid token.,1. Change the scheme to http and Send.,,,Blocked / redirected to HTTPS.,Request served over HTTP.,Fail,Medium,Zeyad Hatem,—,BUG-186
+TC_GEN_Provider Details_001,RQ13,Provider Details,Positive Functional,Verify a GET request for provider details with valid parameters,Returns the details for a valid provider id.,User has a valid token.,"1. Open (GET Provider Details) with a valid id.
+ 2. Click Send.",,,200 OK — provider details.,200 OK — provider details.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Provider Details_002,RQ13,Provider Details,Positive Functional,Verify the JSON response structure for provider details,The payload matches the expected schema.,User has a valid token.,1. Send and inspect the body.,,,200 OK with a valid JSON structure.,200 OK — valid JSON.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Provider Details_003,RQ13,Provider Details,Positive Functional,Verify a valid token is accepted,A valid token returns details.,User has a valid token.,1. Add a valid token and Send.,,,200 OK.,200 OK.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Provider Details_004,RQ13,Provider Details,Positive Functional,Verify the response for an id that does not exist (id=1000),A non-existent id returns an error.,User has a valid token.,1. Use id=1000 and Send.,,,An error / empty response.,200 OK — returns data.,Fail,High,Zeyad Hatem,—,BUG-187
+TC_GEN_Provider Details_005,RQ13,Provider Details,Positive Functional,Verify provider details data from the backend is complete,All expected fields are present.,User has a valid token.,1. Send and inspect the fields.,,,All provider fields are present.,Some fields returned from the backend are missing.,Fail,High,Zeyad Hatem,,BUG-188
+TC_GEN_Provider Details_006,RQ13,Provider Details,Negative Functional,Verify an invalid id value (-1 / 0 / empty),Invalid ids are rejected.,User has a valid token.,1. Use id=-1 / 0 / empty and Send.,,,Validation error.,Inconsistent handling.,Fail,Medium,Zeyad Hatem,—,BUG-189
+TC_GEN_Provider Details_007,RQ13,Provider Details,Negative Non-Functional,Validate verify the request rejects an invalid HTTP method,POST/DELETE are not allowed.,User has a valid token.,1. Change the method and Send.,,,404 / method not allowed.,404 / method not allowed.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Provider Details_008,RQ13,Provider Details,Negative Non-Functional,Validate an SQL-injection string in the URL,Injection attempts are rejected.,User has a valid token.,1. Append an injection string and Send.,,,400 Bad Request.,200 OK — data returned.,Fail,High,Zeyad Hatem,—,BUG-190
+TC_GEN_Best Offers_001,RQ14,Best Offers,Positive Functional,Verify a GET request for offers with valid parameters,Returns the offers list.,User has a valid token.,"1. Open (GET All-Offers / Best-Offers).
+ 2. Click Send.",,,200 OK — offers list.,200 OK — offers list.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Best Offers_002,RQ14,Best Offers,Positive Functional,Verify the pagination details (total < limit),Pagination metadata is correct.,User has a valid token.,1. Send and inspect pagination.,,,200 OK with correct pagination.,200 OK — pagination correct.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Best Offers_003,RQ14,Best Offers,Positive Functional,Verify the discount_value is correctly calculated,discount_value = original_price − offer_price.,User has a valid token.,1. Send and verify each item's discount.,,,discount_value is correct for all items.,discount_value is correct.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Best Offers_004,RQ14,Best Offers,Positive Functional,Verify a misspelled query parameter (limt instead of limit),A misspelled parameter is rejected or ignored safely.,User has a valid token.,1. Use 'limt=5' and Send.,,,Error / default behaviour.,200 OK — request accepted.,Fail,High,Zeyad Hatem,—,BUG-191
+TC_GEN_Best Offers_005,RQ14,Best Offers,Positive Functional,Verify an unknown query parameter is ignored or rejected,Unexpected parameters do not break the request.,User has a valid token.,1. Add an unknown parameter and Send.,,,Unknown parameter ignored / rejected cleanly.,Unexpected behaviour.,Fail,Medium,Zeyad Hatem,—,BUG-192
+TC_GEN_Best Offers_006,RQ14,Best Offers,Negative Functional,Verify the offers list returns without a token,Offers are public (or correctly protected).,No token provided.,1. Remove the token and Send.,,,Defined behaviour (list or 401).,200 OK — list returned.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Best Offers_007,RQ14,Best Offers,Negative Functional,Verify a request with an invalid page value,A bad page is handled gracefully.,User has a valid token.,1. Set an invalid page and Send.,,,400 Bad Request.,500 Internal Server Error.,Fail,Medium,Zeyad Hatem,—,BUG-193
+TC_GEN_Best Offers_008,RQ14,Best Offers,Negative Functional,Verify a request with an invalid limit value,A bad limit is handled gracefully.,User has a valid token.,1. Set an invalid limit and Send.,,,400 Bad Request.,500 Internal Server Error.,Fail,Medium,Zeyad Hatem,—,BUG-194
+TC_GEN_Best Offers_009,RQ14,Best Offers,Negative Non-Functional,Validate verify the request rejects an invalid HTTP method,POST/DELETE are not allowed.,User has a valid token.,1. Change the method and Send.,,,404 / method not allowed.,404 / method not allowed.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Best Offers_010,RQ14,Best Offers,Negative Non-Functional,Validate an SQL-injection string in the URL,Injection attempts are rejected.,User has a valid token.,1. Append an injection string and Send.,,,400 Bad Request.,200 OK — list returned.,Fail,High,Zeyad Hatem,—,BUG-195
+TC_GEN_Best Offers_011,RQ14,Best Offers,Negative Non-Functional,Validate the response when changing HTTPS to HTTP,HTTP requests should be blocked or redirected.,User has a valid token.,1. Change the scheme to http and Send.,,,Blocked / redirected to HTTPS.,Request served over HTTP.,Fail,Medium,Zeyad Hatem,—,BUG-196
+TC_GEN_Interested Offers_001,RQ14,Interested Offers,Positive Functional,Verify a GET request for interested offers with valid parameters,Returns the interested-offers list.,User has a valid token.,"1. Open (GET Interested Offers).
+ 2. Click Send.",,,200 OK — interested offers list.,200 OK — list returned.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Interested Offers_002,RQ14,Interested Offers,Positive Functional,Verify the JSON response structure,The payload matches the expected schema.,User has a valid token.,1. Send and inspect the body.,,,200 OK with a valid JSON structure.,200 OK — valid JSON.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Interested Offers_003,RQ14,Interested Offers,Positive Functional,Verify integration between the API and the mobile app,The API list matches the app.,User has a valid token.,1. Compare the API list with the app.,,,Data matches.,Data matches.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Interested Offers_004,RQ14,Interested Offers,Negative Functional,Verify a request with an invalid limit value,A bad limit is handled gracefully.,User has a valid token.,1. Set an invalid limit and Send.,,,400 Bad Request.,500 Internal Server Error.,Fail,Medium,Zeyad Hatem,—,BUG-197
+TC_GEN_Interested Offers_005,RQ14,Interested Offers,Negative Functional,Verify a wrong endpoint returns an error,A misspelled endpoint is rejected.,User has a valid token.,1. Use a wrong endpoint and Send.,,,404 Not Found.,Unexpected behaviour.,Fail,Medium,Zeyad Hatem,—,BUG-198
+TC_GEN_Interested Offers_006,RQ14,Interested Offers,Negative Non-Functional,Validate the response when changing HTTPS to HTTP,HTTP requests should be blocked or redirected.,User has a valid token.,1. Change the scheme to http and Send.,,,Blocked / redirected to HTTPS.,Request served over HTTP.,Fail,High,Zeyad Hatem,—,BUG-199
+TC_GEN_Interested Offers_007,RQ14,Interested Offers,Negative Non-Functional,Validate an SQL-injection string in the URL,Injection attempts are rejected.,User has a valid token.,1. Append an injection string and Send.,,,400 Bad Request.,200 OK — list returned.,Fail,High,Zeyad Hatem,—,BUG-200
+TC_GEN_Offer Details_001,RQ15,Offer Details,Positive Functional,Verify a GET request for offer details with a valid id,Returns details for a valid offer id.,User has a valid token.,"1. Open (GET Offer Details) with a valid id.
+ 2. Click Send.",,,200 OK — offer details.,200 OK — offer details.,Pass,High,Zeyad Hatem,—,—
+TC_GEN_Offer Details_002,RQ15,Offer Details,Positive Functional,Verify the discount_value is correctly calculated,discount_value matches price − offer_price.,User has a valid token.,1. Send and verify the discount math.,,,discount_value should equal 55.,140 − 850 = −710 (incorrect).,Fail,High,Zeyad Hatem,,BUG-201
+TC_GEN_Offer Details_003,RQ15,Offer Details,Positive Functional,Verify the offer end_date is correct,The end_date reflects the real offer duration.,User has a valid token.,1. Send and check end_date.,,,A realistic end date (few days).,end_date spans ~two years for a short offer.,Fail,Medium,Zeyad Hatem,,BUG-202
+TC_GEN_Offer Details_004,RQ15,Offer Details,Positive Functional,Verify the whatsapp_number is valid (no letters),The contact number is well-formed.,User has a valid token.,1. Send and inspect whatsapp_number.,,,A valid numeric WhatsApp number.,whatsapp_number contains letters.,Fail,Medium,Zeyad Hatem,,BUG-203
+TC_GEN_Offer Details_005,RQ15,Offer Details,Positive Functional,Verify a misspelled query parameter (limt instead of limit),A misspelled parameter is rejected or ignored safely.,User has a valid token.,1. Use 'limt=1' and Send.,,,Error / default behaviour.,200 OK — request accepted.,Fail,High,Zeyad Hatem,—,BUG-204
+TC_GEN_Offer Details_006,RQ15,Offer Details,Positive Functional,Verify integration between the API offer data and the mobile app,Offer details match between API and app.,User has a valid token.,1. Compare the API offer with the app.,,,Data matches.,Data does not match between API and app.,Fail,High,Zeyad Hatem,—,BUG-205
+TC_GEN_Offer Details_007,RQ15,Offer Details,Negative Functional,Verify the offer title is not empty,The title field is populated.,User has a valid token.,1. Send and check the title.,,,200 OK with a non-empty title.,200 OK — title present.,Pass,Medium,Zeyad Hatem,—,—
+TC_GEN_Offer Details_008,RQ15,Offer Details,Negative Non-Functional,Validate verify the request rejects an invalid HTTP method,POST/DELETE are not allowed.,User has a valid token.,1. Change the method and Send.,,,404 / method not allowed.,404 / method not allowed.,Pass,Medium,Zeyad Hatem,—,—

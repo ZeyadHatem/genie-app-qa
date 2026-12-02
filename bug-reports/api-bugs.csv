@@ -1,0 +1,206 @@
+Bug ID,Test Case ID,Feature,Bug Title,Steps to Reproduce,Expected Result,Actual Result,Severity,Priority,Status,Attachment
+BUG-148,TC_GEN_Sign Up_032,Sign Up,Verify sign up with a phone that already exists,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 — phone already exists.,200 OK — account created with a duplicate phone.,High,High,Open,https://drive.google.com/file/d/1_rMMh_bJFRQ2Zz-b1vKpcZt3VO-VaSWT/view?usp=drive_link
+BUG-155,TC_GEN_Get User Profile_005,Get User Profile,Verify get user profile with an expired token,Withheld from the public version (security finding).,401 Unauthorized.,200 OK — expired token accepted.,High,High,Open,
+BUG-157,TC_GEN_Get User Profile_011,Get User Profile,Verify the token is invalidated after the profile data is updated,Withheld from the public version (security finding).,401 Unauthorized (old token invalidated).,200 OK — old token still valid after the update.,High,High,Open,—
+BUG-158,TC_GEN_Get User Profile_013,Get User Profile,Validate get user profile is not served over HTTP,Withheld from the public version (security finding).,301 redirect to HTTPS or 403 — HTTP blocked.,200 OK — full profile returned over HTTP (security risk).,High,High,Open,—
+BUG-163,TC_GEN_Update User Profile_013,Update User Profile,Verify update profile with an expired token,Withheld from the public version (security finding).,401 Unauthorized.,200 OK — expired token accepted.,High,High,Open,
+BUG-170,TC_GEN_Update User Profile_028,Update User Profile,Validate verify update profile rejects an invalid HTTP method,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",401 / 405 — method not allowed.,200 OK — request accepted.,High,Medium,Open,https://drive.google.com/file/d/1KgvmcM4FfvYdpCs8JurrL9Ope5Hun6Wh/view?usp=drive_link
+BUG-171,TC_GEN_Update User Password_005,Update User Password,Verify update password with an expired token,Withheld from the public version (security finding).,401 Unauthorized.,202 — expired token accepted.,High,High,Open,https://drive.google.com/file/d/1UWoJ-YW8DkaCBEwThrE5mWJ-uGJeyzWJ/view?usp=drive_link
+BUG-175,TC_GEN_Update User City_001,Update User City,Verify update city with a valid id and token,Withheld from the public version (security finding).,202 Accepted and the city updates in the app.,202 Accepted but the city is not updated in the mobile app.,High,High,Open,https://drive.google.com/file/d/1yU7GuauBeCZEONkgAjjilhE8HeRksfLm/view?usp=drive_link
+BUG-185,TC_GEN_Top Providers_015,Top Providers,Validate the response to an SQL-injection string in the URL,Withheld from the public version (security finding).,400 Bad Request.,200 OK — list returned.,High,High,Open,—
+BUG-186,TC_GEN_Top Providers_016,Top Providers,Validate the response when changing HTTPS to HTTP,1. Change the scheme to http and Send.,Blocked / redirected to HTTPS.,Request served over HTTP.,High,Medium,Open,—
+BUG-190,TC_GEN_Provider Details_008,Provider Details,Validate an SQL-injection string in the URL,Withheld from the public version (security finding).,400 Bad Request.,200 OK — data returned.,High,High,Open,—
+BUG-195,TC_GEN_Best Offers_010,Best Offers,Validate an SQL-injection string in the URL,Withheld from the public version (security finding).,400 Bad Request.,200 OK — list returned.,High,High,Open,—
+BUG-196,TC_GEN_Best Offers_011,Best Offers,Validate the response when changing HTTPS to HTTP,1. Change the scheme to http and Send.,Blocked / redirected to HTTPS.,Request served over HTTP.,High,Medium,Open,—
+BUG-199,TC_GEN_Interested Offers_006,Interested Offers,Validate the response when changing HTTPS to HTTP,1. Change the scheme to http and Send.,Blocked / redirected to HTTPS.,Request served over HTTP.,High,High,Open,—
+BUG-200,TC_GEN_Interested Offers_007,Interested Offers,Validate an SQL-injection string in the URL,Withheld from the public version (security finding).,400 Bad Request.,200 OK — list returned.,High,High,Open,—
+BUG-130,TC_GEN_Sign In_013,Sign In,Verify sign in with a password shorter than the minimum length,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signin
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",400 — password must be at least 6 characters.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/13RhqvRSlgojCgY-mK4S85xa9TMU9v5c5/view?usp=drive_link
+BUG-131,TC_GEN_Sign Up_009,Sign Up,Verify sign up with a numeric name,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1Sacok8K99ss59bBeqzFakiW_IrJJGuM1/view?usp=drive_link
+BUG-132,TC_GEN_Sign Up_010,Sign Up,Verify sign up with a 3-character name that includes a space,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",500 / validation error.,200 OK — request accepted.,Medium,Medium,Open,—
+BUG-133,TC_GEN_Sign Up_011,Sign Up,Verify the phone field rejects embedded spaces,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1liNb5m4ajM1lk51qZNMHc8V7FAwisurQ/view?usp=drive_link
+BUG-134,TC_GEN_Sign Up_012,Sign Up,Verify the phone field rejects an email value,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1H2uik_xrBf-WLq0AEsZOSdbmhgPcWDqU/view?usp=drive_link
+BUG-135,TC_GEN_Sign Up_013,Sign Up,Verify sign up with a 13-digit phone number,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1q2j_4Yj3Ri_fxglcICPiNV__MZBpRmkC/view?usp=drive_link
+BUG-136,TC_GEN_Sign Up_015,Sign Up,Verify sign up with an IP-literal email domain (name@10.10.10.10),"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1WQsNg6bjqX0Skj5R3sulXg2e-LPBr6MZ/view?usp=drive_link
+BUG-137,TC_GEN_Sign Up_016,Sign Up,"Verify sign up with a quoted local-part email (""name""@domain.com)","1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1sxYKL7lzNv-U3sNLWECbvB_cE38o-41x/view?usp=drive_link
+BUG-138,TC_GEN_Sign Up_017,Sign Up,Verify sign up with a 2-character password,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1ga7gqew-by-gaqbUJ1qdXOTvBSV1IAFE/view?usp=drive_link
+BUG-139,TC_GEN_Sign Up_018,Sign Up,Verify sign up with a 100-character password,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1q_AAOOSEKzdei8XCngu-AaS_yCZKU5KT/view?usp=drive_link
+BUG-140,TC_GEN_Sign Up_019,Sign Up,Verify sign up with a city_id other than 1 or 2,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",400 — invalid city_id.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1x7M90wCYoTEOVgEZoufFRvChvAiGNmPU/view?usp=drive_link
+BUG-141,TC_GEN_Sign Up_024,Sign Up,Verify sign up with special characters in the name,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/18pr2pgoJQh8zuyDcJEGf5RURq-wdqxeb/view?usp=drive_link
+BUG-142,TC_GEN_Sign Up_025,Sign Up,Verify sign up with multiple blank spaces as the name,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1Aw2NdQD2xA9VvjJoE0GKGuvfj-ACaTDo/view?usp=drive_link
+BUG-143,TC_GEN_Sign Up_026,Sign Up,Verify sign up with a name shorter than 3 characters,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",400 — full name must be at least 3 characters.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1nojkz_kyD_t8IytjyAza1Tgq79qvywYE/view?usp=drive_link
+BUG-144,TC_GEN_Sign Up_027,Sign Up,Verify sign up with leading/trailing spaces in the name,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",200 — spaces trimmed and account created.,200 — spaces are not trimmed.,Medium,Low,Open,—
+BUG-145,TC_GEN_Sign Up_029,Sign Up,Verify sign up with multiple blank spaces as the phone,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/10nyRSEdYb-chDSKqHv1OJaoVvx9fNPCs/view?usp=drive_link
+BUG-146,TC_GEN_Sign Up_030,Sign Up,Verify sign up with special characters in the phone,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1LHW2OSu7d6LdABgkrWo6Y2DvMcZSSJ18/view?usp=drive_link
+BUG-147,TC_GEN_Sign Up_031,Sign Up,Verify sign up with Arabic letters in the phone,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",400 — invalid phone number.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1eOWDIQ0XO_FUd2Ek72ejSr7ZvJ66wxH8/view?usp=drive_link
+BUG-149,TC_GEN_Sign Up_033,Sign Up,Verify sign up with a phone shorter than 11 digits,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",400 — phone must equal 11 digits.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/15r4VBBB0pzT8mMVxMtJOS3_DUUXUwwye/view?usp=drive_link
+BUG-150,TC_GEN_Sign Up_034,Sign Up,Verify sign up with a phone longer than 11 digits,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",400 — phone must equal 11 digits.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1bRWClS1fB-UAzgLW59Ebumi20RSieodq/view?usp=drive_link
+BUG-151,TC_GEN_Sign Up_038,Sign Up,Verify sign up trims leading/trailing spaces in the email,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",200 — spaces trimmed and account created.,422 — spaces are not trimmed.,Medium,Medium,Open,—
+BUG-152,TC_GEN_Sign Up_040,Sign Up,Verify sign up with a password shorter than the minimum length,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",400 — password must be at least 6 characters.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1sbsBipirPorqDtpd4hv8wn5QIKmtNcSr/view?usp=drive_link
+BUG-153,TC_GEN_Sign Up_041,Sign Up,Verify sign up with spaces only in the password,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",400 — invalid password.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1AOfxIZDv6ocBf8faqsaAh60_jUAmXjVG/view?usp=drive_link
+BUG-154,TC_GEN_Sign Up_042,Sign Up,Verify the password complexity rule rejects a weak password,"1. Open Postman and import the API collection.
+ 2. Set the request to: POST https://genie.aimtech.online/api/v1/auth/signup
+ 3. In the body (raw, JSON) enter the test data.
+ 4. Click Send.",Validation error for a weak password.,200 OK — request accepted.,Medium,High,Open,—
+BUG-156,TC_GEN_Get User Profile_010,Get User Profile,Verify get user profile with an invalid URL,"1. Sign in and copy the returned token.
+ 2. Open (GET user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",An error response.,200 OK — data returned from the wrong endpoint.,Medium,Medium,Open,https://drive.google.com/file/d/1cbLXOpbvyZoOHsuoGRg0r8mtdatcRQa6/view?usp=drive_link
+BUG-159,TC_GEN_Update User Profile_003,Update User Profile,Verify update profile with a numeric name,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1ROOVr1ZDKUMd-tLfIyo3XpgCoIsrCVA9/view?usp=drive_link
+BUG-160,TC_GEN_Update User Profile_006,Update User Profile,Verify update profile with an IP-literal email (name@10.10.10.10),"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",200 OK (or a clear validation error).,422 Unprocessable Entity.,Medium,Medium,Open,https://drive.google.com/file/d/1K3qlLciytQT9HJCK-sbrOKLuKj3zo9D_/view?usp=drive_link
+BUG-161,TC_GEN_Update User Profile_008,Update User Profile,Verify update profile with a 13-digit mobile,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1hriHsS62Zvs8licC679xuytht-Eq2Kco/view?usp=drive_link
+BUG-162,TC_GEN_Update User Profile_009,Update User Profile,Verify update profile with letters and symbols in the mobile,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1ZrO9gtaklleSkFqKC5tlZCjbCDve41Lb/view?usp=drive_link
+BUG-164,TC_GEN_Update User Profile_016,Update User Profile,Verify update profile name boundary lengths (3 / 40 / 100 chars),"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",Reject the over-long value with a validation error.,200 OK — over-long name accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1AeiQoeL6X7O7lBSN4dgxOCpjv4enH5l1/view?usp=drive_link
+BUG-165,TC_GEN_Update User Profile_018,Update User Profile,Verify update profile with special characters in the name,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/15UB2M8Ojo2fJyFJtE5myR9S7NGoce-fg/view?usp=drive_link
+BUG-166,TC_GEN_Update User Profile_019,Update User Profile,Verify update profile with multiple blank spaces as the name,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1GJZEaQOEpFzLm_a4onJ_wNUvcS75W1zi/view?usp=drive_link
+BUG-167,TC_GEN_Update User Profile_023,Update User Profile,Verify update profile with a leading/trailing space in the mobile,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",200 OK (spaces trimmed).,422 Unprocessable Entity.,Medium,Medium,Open,https://drive.google.com/file/d/1uaHxeXbu9fFFhunJNrHD589C3KRzXf0t/view?usp=drive_link
+BUG-168,TC_GEN_Update User Profile_024,Update User Profile,Verify update profile with multiple blank spaces as the mobile,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",422 Unprocessable Entity.,200 OK — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1VcbK6F7tUmf5T84qlI1wQNNSID9ZH9yV/view?usp=drive_link
+BUG-169,TC_GEN_Update User Profile_026,Update User Profile,Verify uploading an empty picture value,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user profile).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",Validation error.,202 — the system saves the last image by default.,Medium,Low,Open,https://drive.google.com/file/d/1PP2yMcfe1OqGh-gjr3oDvEE73t2pnkMD/view?usp=drive_link
+BUG-172,TC_GEN_Update User Password_009,Update User Password,Verify new password boundary lengths (2 / 100 chars),"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",422 Unprocessable Entity.,200 OK — over/under-length accepted.,Medium,High,Open,https://drive.google.com/file/d/1ZRCp0RaC4jG9abirggSI8F-lI27GoEnt/view?usp=drive_link
+BUG-173,TC_GEN_Update User Password_011,Update User Password,Verify update password with multiple blank spaces,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",401 / validation error.,202 — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1-N5pndmnVywQ-BNsvdxKtn1T60dC_rfa/view?usp=drive_link
+BUG-174,TC_GEN_Update User Password_012,Update User Password,Verify the password complexity rule rejects a weak new password,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user password).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",422 — weak password.,200 OK — weak password accepted.,Medium,High,Open,—
+BUG-176,TC_GEN_Update User City_002,Update User City,Verify update city with an integer where a string is expected,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",Validation error.,202 — request accepted.,Medium,High,Open,https://drive.google.com/file/d/1D9uWoDHaDiXS6izPpj7bOzGVk5BUUbvL/view?usp=drive_link
+BUG-177,TC_GEN_Update User City_004,Update User City,Verify update city with an out-of-range value,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",422 Unprocessable Entity.,202 — request accepted.,Medium,Medium,Open,https://drive.google.com/file/d/1ydKQeqRjr1gjOxSlAW6TdYyihznDmuw_/view?usp=drive_link
+BUG-178,TC_GEN_Update User City_008,Update User City,Verify update city with an invalid parameter format,"1. Sign in and copy the returned token.
+ 2. Open (PUT update user city).
+ 3. Authorization → Bearer Token → paste the token.
+ 4. Enter the test data in the body and click Send.",422 Unprocessable Entity.,202 — city in the app is not linked with Postman.,Medium,High,Open,https://drive.google.com/file/d/1EH0qd0v5EhYeeTA5B_5bcvFwFPxCj0gd/view?usp=drive_link
+BUG-179,TC_GEN_Top Providers_007,Top Providers,Verify a request with an extremely high limit (1000),1. Set limit=1000 and Send.,400 / capped result.,"200 OK — returns 10 items, page 1 (limit ignored).",Medium,High,Open,https://drive.google.com/file/d/19tvWTtyf0yxBw0PL8T5EIqSfwaKGW5jL/view?usp=drive_link
+BUG-180,TC_GEN_Top Providers_008,Top Providers,Verify a misspelled query parameter (limt instead of limit),1. Use 'limt=2' and Send.,Error / default behaviour.,200 OK — request accepted.,Medium,High,Open,—
+BUG-181,TC_GEN_Top Providers_009,Top Providers,Verify the number of items returned matches the limit,1. Set a limit and compare the app list.,The app shows exactly 'limit' items.,The app shows unlimited reviews.,Medium,High,Open,https://drive.google.com/file/d/1-gJRtjADEQ1g9W9n1a2DNoIezIFnk_Uy/view?usp=drive_link
+BUG-182,TC_GEN_Top Providers_010,Top Providers,Verify page=2 returns the correct page,1. Set page=2 and Send.,An empty/next-page response as expected.,"Returns page 1, limit 10.",Medium,High,Open,https://drive.google.com/file/d/1FD7qebBvVcfiV2JtHTvSXKttFKPNyegq/view?usp=drive_link
+BUG-183,TC_GEN_Top Providers_011,Top Providers,Verify a request with an invalid page value,1. Set an invalid page and Send.,400 Bad Request.,500 Internal Server Error.,Medium,Medium,Open,—
+BUG-184,TC_GEN_Top Providers_012,Top Providers,Verify a request with an invalid limit value,1. Set an invalid limit and Send.,400 Bad Request.,500 Internal Server Error.,Medium,Medium,Open,—
+BUG-187,TC_GEN_Provider Details_004,Provider Details,Verify the response for an id that does not exist (id=1000),1. Use id=1000 and Send.,An error / empty response.,200 OK — returns data.,Medium,High,Open,—
+BUG-188,TC_GEN_Provider Details_005,Provider Details,Verify provider details data from the backend is complete,1. Send and inspect the fields.,All provider fields are present.,Some fields returned from the backend are missing.,Medium,High,Open,—
+BUG-189,TC_GEN_Provider Details_006,Provider Details,Verify an invalid id value (-1 / 0 / empty),1. Use id=-1 / 0 / empty and Send.,Validation error.,Inconsistent handling.,Medium,Medium,Open,—
+BUG-191,TC_GEN_Best Offers_004,Best Offers,Verify a misspelled query parameter (limt instead of limit),1. Use 'limt=5' and Send.,Error / default behaviour.,200 OK — request accepted.,Medium,High,Open,—
+BUG-192,TC_GEN_Best Offers_005,Best Offers,Verify an unknown query parameter is ignored or rejected,1. Add an unknown parameter and Send.,Unknown parameter ignored / rejected cleanly.,Unexpected behaviour.,Medium,Medium,Open,—
+BUG-193,TC_GEN_Best Offers_007,Best Offers,Verify a request with an invalid page value,1. Set an invalid page and Send.,400 Bad Request.,500 Internal Server Error.,Medium,Medium,Open,—
+BUG-194,TC_GEN_Best Offers_008,Best Offers,Verify a request with an invalid limit value,1. Set an invalid limit and Send.,400 Bad Request.,500 Internal Server Error.,Medium,Medium,Open,—
+BUG-197,TC_GEN_Interested Offers_004,Interested Offers,Verify a request with an invalid limit value,1. Set an invalid limit and Send.,400 Bad Request.,500 Internal Server Error.,Medium,Medium,Open,—
+BUG-198,TC_GEN_Interested Offers_005,Interested Offers,Verify a wrong endpoint returns an error,1. Use a wrong endpoint and Send.,404 Not Found.,Unexpected behaviour.,Medium,Medium,Open,—
+BUG-201,TC_GEN_Offer Details_002,Offer Details,Verify the discount_value is correctly calculated,1. Send and verify the discount math.,discount_value should equal 55.,140 − 850 = −710 (incorrect).,Medium,High,Open,—
+BUG-202,TC_GEN_Offer Details_003,Offer Details,Verify the offer end_date is correct,1. Send and check end_date.,A realistic end date (few days).,end_date spans ~two years for a short offer.,Medium,Medium,Open,—
+BUG-203,TC_GEN_Offer Details_004,Offer Details,Verify the whatsapp_number is valid (no letters),1. Send and inspect whatsapp_number.,A valid numeric WhatsApp number.,whatsapp_number contains letters.,Medium,Medium,Open,—
+BUG-204,TC_GEN_Offer Details_005,Offer Details,Verify a misspelled query parameter (limt instead of limit),1. Use 'limt=1' and Send.,Error / default behaviour.,200 OK — request accepted.,Medium,High,Open,—
+BUG-205,TC_GEN_Offer Details_006,Offer Details,Verify integration between the API offer data and the mobile app,1. Compare the API offer with the app.,Data matches.,Data does not match between API and app.,Medium,High,Open,—
