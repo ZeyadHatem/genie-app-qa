@@ -41,25 +41,28 @@ Counts come from the Requirement ID column of each suite.
 | Authentication | Register | RQ2 | 25 | 44 | 7 |
 | Authentication | Social Login | RQ3 | 8 | — | — |
 | Authentication | Forgot Password | RQ4 | 8 | — | 11 |
-| Home | Home Page | RQ5 | 8 | — | — |
+| Home | Home Page | RQ5 | — | — | — |
 | Home | Featured Providers | RQ6 | — | — | — |
 | Home | Featured Offers | RQ7 | — | — | — |
-| Categories | Categories | RQ8 | — | — | — |
-| Categories | Sub Categories | RQ9 | — | — | 7 |
+| Categories | Categories | RQ8 | — | — | 7 |
+| Categories | Sub Categories | RQ9 | — | — | — |
 | Search | Search Providers | RQ10 | — | — | — |
 | Search | Filter Providers | RQ11 | — | — | — |
-| Providers | Provider Listing | RQ12 | — | 16 | — |
-| Providers | Provider Details | RQ13 | — | 8 | 5 |
-| Offers | Offers Listing | RQ14 | — | 18 | 2 |
-| Offers | Offer Details | RQ15 | — | 8 | — |
-| Offers | Coupons | RQ16 | — | — | 3 |
-| Favorites | Favorite Providers | RQ17 | — | — | 2 |
+| Providers | Provider Listing | RQ12 | — | 16 | 5 |
+| Providers | Provider Details | RQ13 | — | 8 | 2 |
+| Offers | Offers Listing | RQ14 | — | 18 | — |
+| Offers | Offer Details | RQ15 | — | 8 | 3 |
+| Offers | Coupons | RQ16 | — | — | 2 |
+| Favorites | Favorite Providers | RQ17 | — | — | — |
 | Notifications | Notifications Center | RQ18 | — | — | — |
 | Profile | View Profile | RQ19 | — | 13 | — |
-| Profile | Edit Profile | RQ20 | — | 28 | — |
-| Profile | Change Password | RQ21 | 56 | 15 | 9 |
-| Profile | Change City | RQ22 | 20 | 9 | 2 |
-| About & Information | About App | RQ23 | — | — | — |
-| About & Information | Privacy Policy | RQ24 | — | — | 4 |
+| Profile | Edit Profile | RQ20 | 56 | 28 | 9 |
+| Profile | Change Password | RQ21 | 20 | 15 | 2 |
+| Profile | Change City | RQ22 | — | 9 | — |
+| About & Information | About App | RQ23 | — | — | 3 |
+| About & Information | Privacy Policy | RQ24 | — | — | 1 |
+
+Not covered by a requirement in this version: Logout (8 functional cases) and the Settings screen (4 UI/UX defects).
+They carry `—` as Requirement ID.
 
 Requirements with no linked case in this version are candidates for the next test cycle.

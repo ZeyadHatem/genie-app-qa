@@ -63,11 +63,15 @@ actual result, severity, priority and a screenshot or recording as evidence.
 
 > Reproduction steps for security-related findings are withheld from this public version.
 
+**6. Reporting** — [Test summary report](docs/test-summary-report.md) with results, main findings, exit criteria,
+what was not covered, and the release recommendation.
+
 ## Repository structure
 
 ```
 docs/
   test-plan.md                 scope, environment, criteria, RTM
+  test-summary-report.md       results, findings, recommendation
 test-cases/
   functional-test-cases.csv    141 cases
   api-test-cases.csv           174 cases
